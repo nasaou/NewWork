@@ -154,10 +154,10 @@ export const JobMatches = () => {
           >
             Back to Jobs
           </Button>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             Top Candidates for {jobTitle}
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             AI-powered matches based on skills, experience, and preferences.
           </p>
         </div>
@@ -167,13 +167,13 @@ export const JobMatches = () => {
         {/* Filters Sidebar */}
         <div className="lg:col-span-1 space-y-6">
           <Card className="p-4 space-y-6 sticky top-6">
-            <div className="flex items-center gap-2 font-semibold text-neutral-900 pb-4 border-b border-neutral-100">
+            <div className="flex items-center gap-2 font-semibold text-ink pb-4 border-b border-line">
               <Filter className="w-4 h-4" />
               Filters
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-neutral-700">
+              <label className="text-sm font-medium text-ink-soft">
                 Minimum Match Score: {minScore}%
               </label>
               <input
@@ -194,17 +194,17 @@ export const JobMatches = () => {
                 value={minSalary}
                 onChange={(e) => setMinSalary(e.target.value)}
               />
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-muted">
                 Filter out candidates who expect more than this.
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-neutral-700">
+              <label className="text-sm font-medium text-ink-soft">
                 Status
               </label>
               <select
-                className="w-full rounded-lg border border-neutral-200 p-2 text-sm"
+                className="w-full rounded-lg border border-line p-2 text-sm"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -222,12 +222,12 @@ export const JobMatches = () => {
         {/* Matches List */}
         <div className="lg:col-span-3 space-y-6">
           {filteredMatches.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-xl border border-neutral-200">
-              <User className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-neutral-900">
+            <div className="text-center py-12 bg-surface rounded-xl border border-line">
+              <User className="w-12 h-12 text-muted mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-ink">
                 No matches found
               </h3>
-              <p className="text-neutral-500">
+              <p className="text-muted">
                 Try adjusting your filters to see more candidates.
               </p>
             </div>
@@ -244,7 +244,7 @@ export const JobMatches = () => {
                   <div className="flex-1 space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="text-xl font-semibold text-neutral-900 flex items-center gap-2">
+                        <h3 className="text-xl font-semibold text-ink flex items-center gap-2">
                           {match.candidate.name}
                           {match.status === "shortlisted" && (
                             <Badge variant="success">Shortlisted</Badge>
@@ -256,7 +256,7 @@ export const JobMatches = () => {
                             <Badge variant="success">Hired</Badge>
                           )}
                         </h3>
-                        <p className="text-sm text-neutral-500">
+                        <p className="text-sm text-muted">
                           {match.candidate.email}
                         </p>
                       </div>
@@ -264,7 +264,7 @@ export const JobMatches = () => {
                         <span
                           className={`text-2xl font-bold ${
                             match.score >= 80
-                              ? "text-green-600"
+                              ? "text-success-600"
                               : match.score >= 60
                               ? "text-brand-600"
                               : "text-yellow-600"
@@ -272,13 +272,13 @@ export const JobMatches = () => {
                         >
                           {match.score}%
                         </span>
-                        <span className="text-xs font-medium text-neutral-500 uppercase tracking-wide">
+                        <span className="text-xs font-medium text-muted uppercase tracking-wide">
                           Match
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-neutral-600 line-clamp-2">
+                    <p className="text-ink-soft line-clamp-2">
                       {match.candidate.candidateProfile?.summary ||
                         "No summary provided."}
                     </p>
@@ -302,7 +302,7 @@ export const JobMatches = () => {
                         ))}
                     </div>
 
-                    <div className="flex gap-3 pt-4 border-t border-neutral-100 mt-4">
+                    <div className="flex gap-3 pt-4 border-t border-line mt-4">
                       <Button
                         size="sm"
                         onClick={() => handleContact(match.candidate.id)}
@@ -333,7 +333,7 @@ export const JobMatches = () => {
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="text-red-600 hover:bg-red-50"
+                            className="text-danger-600 hover:bg-danger-50"
                             onClick={() =>
                               handleStatusUpdate(match.candidate.id, "rejected")
                             }
@@ -358,25 +358,25 @@ export const JobMatches = () => {
                   </div>
 
                   {/* Right: Match Breakdown */}
-                  <div className="lg:w-72 bg-neutral-50 rounded-lg p-4 space-y-4 border border-neutral-100 text-sm">
-                    <h4 className="font-semibold text-neutral-900 border-b border-neutral-200 pb-2">
+                  <div className="lg:w-72 bg-paper rounded-lg p-4 space-y-4 border border-line text-sm">
+                    <h4 className="font-semibold text-ink border-b border-line pb-2">
                       Match Breakdown
                     </h4>
 
                     {/* Skills */}
                     <div className="space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-neutral-600 flex items-center gap-1.5">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500" />
+                        <span className="text-ink-soft flex items-center gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-success-500" />
                           Skills
                         </span>
-                        <span className="font-medium text-neutral-900">
+                        <span className="font-medium text-ink">
                           {match.breakdown.skills.score} pts
                         </span>
                       </div>
-                      <div className="w-full bg-neutral-200 rounded-full h-1.5">
+                      <div className="w-full bg-surface-2 rounded-full h-1.5">
                         <div
-                          className="bg-green-500 h-1.5 rounded-full"
+                          className="bg-success-500 h-1.5 rounded-full"
                           style={{
                             width: `${
                               (match.breakdown.skills.score / 50) * 100
@@ -389,15 +389,15 @@ export const JobMatches = () => {
                     {/* Experience */}
                     <div className="space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-neutral-600 flex items-center gap-1.5">
+                        <span className="text-ink-soft flex items-center gap-1.5">
                           <Briefcase className="w-3.5 h-3.5 text-blue-500" />
                           Experience
                         </span>
-                        <span className="font-medium text-neutral-900">
+                        <span className="font-medium text-ink">
                           {match.breakdown.experience.score} pts
                         </span>
                       </div>
-                      <div className="w-full bg-neutral-200 rounded-full h-1.5">
+                      <div className="w-full bg-surface-2 rounded-full h-1.5">
                         <div
                           className="bg-blue-500 h-1.5 rounded-full"
                           style={{
@@ -412,15 +412,15 @@ export const JobMatches = () => {
                     {/* Location & Education */}
                     <div className="space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-neutral-600 flex items-center gap-1.5">
+                        <span className="text-ink-soft flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-purple-500" />
                           Other
                         </span>
-                        <span className="font-medium text-neutral-900">
+                        <span className="font-medium text-ink">
                           {match.breakdown.location.score} pts
                         </span>
                       </div>
-                      <div className="w-full bg-neutral-200 rounded-full h-1.5">
+                      <div className="w-full bg-surface-2 rounded-full h-1.5">
                         <div
                           className="bg-purple-500 h-1.5 rounded-full"
                           style={{

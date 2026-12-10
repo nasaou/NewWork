@@ -91,10 +91,10 @@ export const MyJobs = () => {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             My Jobs
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             Manage your job postings and view applications.
           </p>
         </div>
@@ -105,13 +105,13 @@ export const MyJobs = () => {
 
       {/* Search and Filters */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 w-5 h-5" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted w-5 h-5" />
         <input
           type="text"
           placeholder="Search jobs..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 rounded-lg border border-neutral-200 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+          className="w-full pl-10 pr-4 py-2 rounded-lg border border-line text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
         />
       </div>
 
@@ -130,7 +130,7 @@ export const MyJobs = () => {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-start justify-between md:justify-start gap-4 mb-2">
-                        <h3 className="text-lg font-semibold text-neutral-900 group-hover:text-brand-600 transition-colors">
+                        <h3 className="text-lg font-semibold text-ink group-hover:text-brand-600 transition-colors">
                           {job.title}
                         </h3>
                         <Badge
@@ -145,7 +145,7 @@ export const MyJobs = () => {
                         </Badge>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
                         <div className="flex items-center gap-1.5">
                           <Building2 className="w-4 h-4" />
                           {job.company}
@@ -161,7 +161,7 @@ export const MyJobs = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 border-t md:border-t-0 pt-4 md:pt-0 border-neutral-100">
+                    <div className="flex items-center gap-3 border-t md:border-t-0 pt-4 md:pt-0 border-line">
                       <Link to={`/jobs/${job.id}/matches`}>
                         <Button
                           variant="secondary"
@@ -193,7 +193,7 @@ export const MyJobs = () => {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-danger-600 hover:text-danger-600 hover:bg-danger-50"
                         onClick={() => handleDelete(job.id)}
                         icon={<Trash2 className="w-4 h-4" />}
                       >
@@ -210,15 +210,15 @@ export const MyJobs = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center py-12 bg-white rounded-xl border border-dashed border-neutral-300"
+          className="text-center py-12 bg-surface rounded-xl border border-dashed border-line"
         >
-          <div className="w-16 h-16 bg-neutral-50 rounded-full flex items-center justify-center mx-auto mb-4 text-neutral-400">
+          <div className="w-16 h-16 bg-paper rounded-full flex items-center justify-center mx-auto mb-4 text-muted">
             <Briefcase className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-medium text-neutral-900 mb-2">
+          <h3 className="text-lg font-medium text-ink mb-2">
             No jobs found
           </h3>
-          <p className="text-neutral-500 mb-6">
+          <p className="text-muted mb-6">
             {searchTerm
               ? "Try adjusting your search terms"
               : "Get started by posting your first job opening"}

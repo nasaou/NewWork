@@ -114,10 +114,10 @@ export const Dashboard = () => {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             Welcome back, {user?.name}
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             Here's what's happening with your{" "}
             {user?.role === "recruiter" ? "hiring pipeline" : "job search"}{" "}
             today.
@@ -150,7 +150,7 @@ export const Dashboard = () => {
               <div className="flex justify-between items-start mb-4">
                 <div
                   className={`p-2 rounded-lg ${
-                    isPrimary ? "bg-brand-100" : "bg-neutral-50"
+                    isPrimary ? "bg-brand-100" : "bg-paper"
                   }`}
                 >
                   <Icon
@@ -158,7 +158,7 @@ export const Dashboard = () => {
                       isPrimary
                         ? "text-brand-600"
                         : stat.color === "purple"
-                        ? "text-purple-600"
+                        ? "text-brand-700"
                         : "text-orange-600"
                     }`}
                   />
@@ -167,17 +167,17 @@ export const Dashboard = () => {
                   className={`text-xs font-medium px-2 py-1 rounded-full ${
                     isPrimary
                       ? "bg-brand-100 text-brand-600"
-                      : "bg-green-50 text-green-600"
+                      : "bg-success-50 text-success-600"
                   }`}
                 >
                   {stat.trend}
                 </span>
               </div>
               <div className="space-y-1">
-                <h3 className="text-3xl font-bold text-neutral-900">
+                <h3 className="text-3xl font-bold text-ink">
                   {stat.value}
                 </h3>
-                <p className="text-sm font-medium text-neutral-500">
+                <p className="text-sm font-medium text-muted">
                   {stat.label}
                 </p>
               </div>
@@ -196,45 +196,45 @@ export const Dashboard = () => {
           {/* Recruiter: Application Overview */}
           {user?.role === "recruiter" && data?.application_stats && (
             <div className="space-y-4">
-              <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-neutral-500" />
+              <h2 className="text-lg font-bold text-ink flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-muted" />
                 Application Overview
               </h2>
               <Card>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className="p-4 rounded-xl bg-blue-50 border border-blue-100">
-                    <div className="flex items-center gap-2 mb-2 text-blue-600">
+                    <div className="flex items-center gap-2 mb-2 text-brand-600">
                       <FileText className="w-4 h-4" />
                       <span className="text-sm font-medium">Applied</span>
                     </div>
-                    <span className="text-2xl font-bold text-neutral-900">
+                    <span className="text-2xl font-bold text-ink">
                       {data.application_stats.applied || 0}
                     </span>
                   </div>
                   <div className="p-4 rounded-xl bg-purple-50 border border-purple-100">
-                    <div className="flex items-center gap-2 mb-2 text-purple-600">
+                    <div className="flex items-center gap-2 mb-2 text-brand-700">
                       <Clock className="w-4 h-4" />
                       <span className="text-sm font-medium">Interviewing</span>
                     </div>
-                    <span className="text-2xl font-bold text-neutral-900">
+                    <span className="text-2xl font-bold text-ink">
                       {data.application_stats.interviewing || 0}
                     </span>
                   </div>
-                  <div className="p-4 rounded-xl bg-green-50 border border-green-100">
-                    <div className="flex items-center gap-2 mb-2 text-green-600">
+                  <div className="p-4 rounded-xl bg-success-50 border border-green-100">
+                    <div className="flex items-center gap-2 mb-2 text-success-600">
                       <CheckCircle className="w-4 h-4" />
                       <span className="text-sm font-medium">Hired</span>
                     </div>
-                    <span className="text-2xl font-bold text-neutral-900">
+                    <span className="text-2xl font-bold text-ink">
                       {data.application_stats.hired || 0}
                     </span>
                   </div>
-                  <div className="p-4 rounded-xl bg-red-50 border border-red-100">
-                    <div className="flex items-center gap-2 mb-2 text-red-600">
+                  <div className="p-4 rounded-xl bg-danger-50 border border-red-100">
+                    <div className="flex items-center gap-2 mb-2 text-danger-600">
                       <XCircle className="w-4 h-4" />
                       <span className="text-sm font-medium">Rejected</span>
                     </div>
-                    <span className="text-2xl font-bold text-neutral-900">
+                    <span className="text-2xl font-bold text-ink">
                       {data.application_stats.rejected || 0}
                     </span>
                   </div>
@@ -245,33 +245,33 @@ export const Dashboard = () => {
 
           {/* Recent Activity */}
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-neutral-500" />
+            <h2 className="text-lg font-bold text-ink flex items-center gap-2">
+              <FileText className="w-5 h-5 text-muted" />
               Recent Activity
             </h2>
-            <Card className="divide-y divide-neutral-100" noPadding>
+            <Card className="divide-y divide-line" noPadding>
               {data?.activity.length === 0 ? (
-                <div className="p-6 text-center text-neutral-500">
+                <div className="p-6 text-center text-muted">
                   No recent activity
                 </div>
               ) : (
                 data?.activity.map((act) => (
                   <div
                     key={act.id}
-                    className="p-4 flex items-center justify-between hover:bg-neutral-50 transition-colors cursor-pointer group"
+                    className="p-4 flex items-center justify-between hover:bg-surface-2 transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 group-hover:bg-brand-50 group-hover:text-brand-600 transition-colors font-medium uppercase">
+                      <div className="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center text-muted group-hover:bg-brand-50 group-hover:text-brand-600 transition-colors font-medium uppercase">
                         {act.user_avatar}
                       </div>
                       <div>
-                        <p className="font-medium text-neutral-900">
+                        <p className="font-medium text-ink">
                           {act.description}
                         </p>
-                        <p className="text-xs text-neutral-500">{act.time}</p>
+                        <p className="text-xs text-muted">{act.time}</p>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-brand-500 transition-colors" />
+                    <ArrowRight className="w-4 h-4 text-muted group-hover:text-brand-500 transition-colors" />
                   </div>
                 ))
               )}
@@ -286,29 +286,29 @@ export const Dashboard = () => {
             data?.top_jobs &&
             data.top_jobs.length > 0 && (
               <div className="space-y-4">
-                <h2 className="text-lg font-bold text-neutral-900">Top Jobs</h2>
-                <Card className="divide-y divide-neutral-100" noPadding>
+                <h2 className="text-lg font-bold text-ink">Top Jobs</h2>
+                <Card className="divide-y divide-line" noPadding>
                   {data.top_jobs.map((job) => (
                     <div
                       key={job.id}
-                      className="p-4 hover:bg-neutral-50 transition-colors cursor-pointer"
+                      className="p-4 hover:bg-surface-2 transition-colors cursor-pointer"
                       onClick={() => navigate(`/jobs/${job.id}/applications`)}
                     >
                       <div className="flex justify-between items-start mb-1">
-                        <h4 className="font-medium text-neutral-900 line-clamp-1">
+                        <h4 className="font-medium text-ink line-clamp-1">
                           {job.title}
                         </h4>
                         <Badge variant="secondary" className="text-xs">
                           {job.applicants} apps
                         </Badge>
                       </div>
-                      <div className="flex items-center justify-between text-xs text-neutral-500">
+                      <div className="flex items-center justify-between text-xs text-muted">
                         <span>{job.company}</span>
                         <span
                           className={
                             job.status === "active"
-                              ? "text-green-600"
-                              : "text-neutral-400"
+                              ? "text-success-600"
+                              : "text-muted"
                           }
                         >
                           {job.status}
@@ -316,7 +316,7 @@ export const Dashboard = () => {
                       </div>
                     </div>
                   ))}
-                  <div className="p-3 text-center border-t border-neutral-100">
+                  <div className="p-3 text-center border-t border-line">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -331,7 +331,7 @@ export const Dashboard = () => {
             )}
 
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-neutral-900">
+            <h2 className="text-lg font-bold text-ink">
               {user?.role === "recruiter"
                 ? "Quick Actions"
                 : "Recommended for you"}
@@ -339,12 +339,12 @@ export const Dashboard = () => {
             <Card className="p-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
-              <h3 className="text-xl font-bold mb-2 relative z-10 text-neutral-900">
+              <h3 className="text-xl font-bold mb-2 relative z-10 text-ink">
                 {user?.role === "recruiter"
                   ? "Boost your job posts"
                   : "Upgrade to Premium"}
               </h3>
-              <p className="text-neutral-500 mb-6 relative z-10 max-w-xs">
+              <p className="text-muted mb-6 relative z-10 max-w-xs">
                 {user?.role === "recruiter"
                   ? "Get 3x more applicants by featuring your job listings on the homepage."
                   : "Stand out to recruiters with a verified badge and priority applications."}

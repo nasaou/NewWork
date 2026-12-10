@@ -91,23 +91,23 @@ export const EditJob = () => {
     <div className="max-w-3xl mx-auto">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             Edit Job
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             Update the details of your job listing.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-neutral-700">Status:</span>
+          <span className="text-sm font-medium text-ink-soft">Status:</span>
           <select
             name="status"
             value={formData.status}
             onChange={handleChange}
-            className={`rounded-lg border-neutral-200 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm font-medium py-2 pl-3 pr-8 ${
+            className={`rounded-lg border-line shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm font-medium py-2 pl-3 pr-8 ${
               formData.status === "open" || formData.status === "active"
-                ? "text-green-600 bg-green-50 border-green-200"
-                : "text-neutral-600 bg-neutral-50"
+                ? "text-success-600 bg-success-50 border-green-200"
+                : "text-ink-soft bg-paper"
             }`}
           >
             <option value="open">Open</option>
@@ -117,7 +117,7 @@ export const EditJob = () => {
       </div>
 
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-xl mb-6 border border-red-100 flex items-center gap-3">
+        <div className="bg-danger-50 text-danger-600 p-4 rounded-xl mb-6 border border-red-100 flex items-center gap-3">
           <AlertCircle className="w-5 h-5" />
           {error}
         </div>
@@ -156,18 +156,18 @@ export const EditJob = () => {
             />
 
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-neutral-700 block">
+              <label className="text-sm font-medium text-ink-soft block">
                 Employment Type
               </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
                   <Clock className="w-4 h-4" />
                 </div>
                 <select
                   name="employment_type"
                   value={formData.employment_type}
                   onChange={handleChange}
-                  className="flex h-10 w-full rounded-lg border border-neutral-200 bg-white pl-10 pr-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm appearance-none"
+                  className="flex h-10 w-full rounded-lg border border-line bg-surface pl-10 pr-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm appearance-none"
                 >
                   <option value="full-time">Full-time</option>
                   <option value="part-time">Part-time</option>
@@ -179,11 +179,11 @@ export const EditJob = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-neutral-700 block">
+            <label className="text-sm font-medium text-ink-soft block">
               Job Description
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-3 text-neutral-400">
+              <div className="absolute left-3 top-3 text-muted">
                 <FileText className="w-4 h-4" />
               </div>
               <textarea
@@ -192,7 +192,7 @@ export const EditJob = () => {
                 value={formData.description}
                 onChange={handleChange}
                 required
-                className="block w-full rounded-lg border border-neutral-200 bg-white pl-10 pr-3 py-3 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm resize-y"
+                className="block w-full rounded-lg border border-line bg-surface pl-10 pr-3 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm resize-y"
               />
             </div>
           </div>

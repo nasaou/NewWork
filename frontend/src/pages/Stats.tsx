@@ -98,10 +98,10 @@ export const Stats = () => {
       className="space-y-8"
     >
       <div>
-        <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+        <h1 className="text-3xl font-bold text-ink tracking-tight">
           Analytics & Insights
         </h1>
-        <p className="text-neutral-500 mt-2">
+        <p className="text-muted mt-2">
           {user?.role === "recruiter"
             ? "Track your hiring pipeline performance and job statistics."
             : "Visualize your job search progress and application outcomes."}
@@ -115,11 +115,11 @@ export const Stats = () => {
           <Card className="p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
+                <h2 className="text-lg font-bold text-ink flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-brand-600" />
                   Activity Over Time
                 </h2>
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-muted">
                   Applications{" "}
                   {user?.role === "recruiter" ? "received" : "sent"} in the last
                   30 days
@@ -175,11 +175,11 @@ export const Stats = () => {
           <Card className="p-6 h-full">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                  <PieIcon className="w-5 h-5 text-purple-600" />
+                <h2 className="text-lg font-bold text-ink flex items-center gap-2">
+                  <PieIcon className="w-5 h-5 text-brand-700" />
                   Status Distribution
                 </h2>
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-muted">
                   Breakdown by application status
                 </p>
               </div>
@@ -223,7 +223,7 @@ export const Stats = () => {
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                   />
-                  <span className="text-sm text-neutral-600 capitalize">
+                  <span className="text-sm text-ink-soft capitalize">
                     {entry.status}: {entry.count}
                   </span>
                 </div>
@@ -238,11 +238,11 @@ export const Stats = () => {
             <Card className="p-6 h-full">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-green-600" />
+                  <h2 className="text-lg font-bold text-ink flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-success-600" />
                     Top Performing Jobs
                   </h2>
-                  <p className="text-sm text-neutral-500">
+                  <p className="text-sm text-muted">
                     Jobs with the most applications
                   </p>
                 </div>

@@ -50,10 +50,10 @@ export const Register = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">
+        <h2 className="text-3xl font-bold text-ink tracking-tight">
           Create account
         </h2>
-        <p className="text-neutral-500 mt-2">
+        <p className="text-muted mt-2">
           Candidates swipe, recruiters post. Pick one to start.
         </p>
       </div>
@@ -62,8 +62,8 @@ export const Register = () => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+          <div className="p-4 rounded-xl bg-danger-50 border border-red-100 text-danger-600 text-sm flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-danger-500" />
             {error}
           </div>
         )}
@@ -76,20 +76,20 @@ export const Register = () => {
             className={`relative p-4 rounded-xl border-2 text-left transition-all duration-200 ${
               role === "candidate"
                 ? "border-brand-600 bg-brand-50/50 ring-1 ring-brand-600"
-                : "border-neutral-100 hover:border-brand-200 hover:bg-neutral-50"
+                : "border-line hover:border-brand-200 hover:bg-surface-2"
             }`}
           >
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center mb-3 ${
                 role === "candidate"
                   ? "bg-brand-100 text-brand-600"
-                  : "bg-neutral-100 text-neutral-500"
+                  : "bg-surface-2 text-muted"
               }`}
             >
               <User className="w-5 h-5" />
             </div>
-            <div className="font-semibold text-neutral-900">Candidate</div>
-            <div className="text-xs text-neutral-500 mt-1">
+            <div className="font-semibold text-ink">Candidate</div>
+            <div className="text-xs text-muted mt-1">
               I want to find a job
             </div>
             {role === "candidate" && (
@@ -105,20 +105,20 @@ export const Register = () => {
             className={`relative p-4 rounded-xl border-2 text-left transition-all duration-200 ${
               role === "recruiter"
                 ? "border-brand-600 bg-brand-50/50 ring-1 ring-brand-600"
-                : "border-neutral-100 hover:border-brand-200 hover:bg-neutral-50"
+                : "border-line hover:border-brand-200 hover:bg-surface-2"
             }`}
           >
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center mb-3 ${
                 role === "recruiter"
                   ? "bg-brand-100 text-brand-600"
-                  : "bg-neutral-100 text-neutral-500"
+                  : "bg-surface-2 text-muted"
               }`}
             >
               <Briefcase className="w-5 h-5" />
             </div>
-            <div className="font-semibold text-neutral-900">Recruiter</div>
-            <div className="text-xs text-neutral-500 mt-1">
+            <div className="font-semibold text-ink">Recruiter</div>
+            <div className="text-xs text-muted mt-1">
               I want to hire talent
             </div>
             {role === "recruiter" && (
@@ -169,11 +169,11 @@ export const Register = () => {
                     className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
                       i < strength
                         ? strength > 2
-                          ? "bg-green-500"
+                          ? "bg-success-500"
                           : strength > 1
                           ? "bg-yellow-500"
-                          : "bg-red-500"
-                        : "bg-neutral-200"
+                          : "bg-danger-500"
+                        : "bg-surface-2"
                     }`}
                   />
                 ))}
@@ -190,7 +190,7 @@ export const Register = () => {
           Create Account
         </Button>
 
-        <p className="text-center text-sm text-neutral-500">
+        <p className="text-center text-sm text-muted">
           Already have an account?{" "}
           <Link
             to="/login"

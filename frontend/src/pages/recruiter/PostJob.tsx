@@ -62,17 +62,17 @@ export const PostJob = () => {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+        <h1 className="text-3xl font-bold text-ink tracking-tight">
           Post a New Job
         </h1>
-        <p className="text-neutral-500 mt-2">
+        <p className="text-muted mt-2">
           Create a new job listing to find the perfect candidate.
         </p>
       </div>
 
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-xl mb-6 border border-red-100 flex items-center gap-3">
-          <div className="w-2 h-2 rounded-full bg-red-500" />
+        <div className="bg-danger-50 text-danger-600 p-4 rounded-xl mb-6 border border-red-100 flex items-center gap-3">
+          <div className="w-2 h-2 rounded-full bg-danger-500" />
           {error}
         </div>
       )}
@@ -113,18 +113,18 @@ export const PostJob = () => {
             />
 
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-neutral-700 block">
+              <label className="text-sm font-medium text-ink-soft block">
                 Employment Type
               </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
                   <Clock className="w-4 h-4" />
                 </div>
                 <select
                   name="employment_type"
                   value={formData.employment_type}
                   onChange={handleChange}
-                  className="flex h-10 w-full rounded-lg border border-neutral-200 bg-white pl-10 pr-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm appearance-none"
+                  className="flex h-10 w-full rounded-lg border border-line bg-surface pl-10 pr-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm appearance-none"
                 >
                   <option value="full-time">Full-time</option>
                   <option value="part-time">Part-time</option>
@@ -144,18 +144,18 @@ export const PostJob = () => {
               onChange={handleChange}
               icon={<Tags className="w-4 h-4" />}
             />
-            <p className="text-xs text-neutral-500 pl-1">
+            <p className="text-xs text-muted pl-1">
               Separate skills with commas. These will be used for candidate
               matching.
             </p>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium text-neutral-700 block">
+            <label className="text-sm font-medium text-ink-soft block">
               Job Description
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-3 text-neutral-400">
+              <div className="absolute left-3 top-3 text-muted">
                 <FileText className="w-4 h-4" />
               </div>
               <textarea
@@ -165,7 +165,7 @@ export const PostJob = () => {
                 value={formData.description}
                 onChange={handleChange}
                 required
-                className="block w-full rounded-lg border border-neutral-200 bg-white pl-10 pr-3 py-3 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm resize-y"
+                className="block w-full rounded-lg border border-line bg-surface pl-10 pr-3 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm resize-y"
               />
             </div>
           </div>

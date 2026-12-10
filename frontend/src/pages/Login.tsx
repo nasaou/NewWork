@@ -39,18 +39,18 @@ export const Login = () => {
       className="space-y-6"
     >
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-neutral-900 tracking-tight">
+        <h2 className="text-3xl font-bold text-ink tracking-tight">
           Welcome back
         </h2>
-        <p className="text-neutral-500 mt-2">
+        <p className="text-muted mt-2">
           Enter your credentials to access your account
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+          <div className="p-4 rounded-xl bg-danger-50 border border-red-100 text-danger-600 text-sm flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-danger-500" />
             {error}
           </div>
         )}
@@ -67,11 +67,11 @@ export const Login = () => {
           />
 
           <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1.5">
+            <label className="block text-sm font-medium text-ink-soft mb-1.5">
               Password
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
                 <Lock className="w-4 h-4" />
               </div>
               <input
@@ -80,7 +80,7 @@ export const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="block w-full rounded-xl border border-neutral-200 bg-white pl-10 pr-3 py-2.5 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm placeholder:text-neutral-400"
+                className="block w-full rounded-xl border border-line bg-surface pl-10 pr-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-shadow shadow-sm placeholder:text-muted"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ export const Login = () => {
           Sign In
         </Button>
 
-        <p className="text-center text-sm text-neutral-500">
+        <p className="text-center text-sm text-muted">
           Don't have an account?{" "}
           <Link
             to="/register"

@@ -104,11 +104,11 @@ export const JobFeed = () => {
   if (!currentJob) {
     return (
       <div className="max-w-md mx-auto text-center py-20">
-        <div className="w-20 h-20 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-6 text-neutral-500">
+        <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mx-auto mb-6 text-muted">
           <Briefcase className="w-10 h-10" />
         </div>
-        <h2 className="text-2xl font-bold text-neutral-900">All caught up!</h2>
-        <p className="text-neutral-500 mt-2">
+        <h2 className="text-2xl font-bold text-ink">All caught up!</h2>
+        <p className="text-muted mt-2">
           You've viewed all recommended jobs for now. Check back later.
         </p>
         <Button className="mt-6" onClick={() => navigate("/dashboard")}>
@@ -122,12 +122,12 @@ export const JobFeed = () => {
     <div className="max-w-xl mx-auto relative h-[calc(100vh-8rem)] min-h-[550px] flex flex-col">
       {/* Background Stack Card */}
       <div className="absolute inset-0 flex items-center justify-center z-0 opacity-40 scale-95 translate-y-5">
-        <div className="w-full h-full bg-white border border-neutral-200 rounded-3xl shadow-sm"></div>
+        <div className="w-full h-full bg-surface border border-line rounded-3xl shadow-sm"></div>
       </div>
 
       {/* Second Background Stack Card for more depth */}
       <div className="absolute inset-0 flex items-center justify-center z-0 opacity-20 scale-90 translate-y-8">
-        <div className="w-full h-full bg-white border border-neutral-200 rounded-3xl shadow-sm"></div>
+        <div className="w-full h-full bg-surface border border-line rounded-3xl shadow-sm"></div>
       </div>
 
       <div className="flex-1 relative z-10">
@@ -148,7 +148,7 @@ export const JobFeed = () => {
             className="h-full"
           >
             <Card
-              className="h-full flex flex-col overflow-hidden border-neutral-200 shadow-2xl rounded-3xl ring-1 ring-black/5"
+              className="h-full flex flex-col overflow-hidden border-line shadow-2xl rounded-3xl ring-1 ring-black/5"
               noPadding
             >
               {/* Card Header */}
@@ -160,11 +160,11 @@ export const JobFeed = () => {
                     {currentJob.company[0]}
                   </div>
 
-                  <h2 className="text-3xl font-extrabold text-neutral-900 leading-tight mb-2">
+                  <h2 className="text-3xl font-extrabold text-ink leading-tight mb-2">
                     {currentJob.title}
                   </h2>
 
-                  <div className="flex items-center gap-2 text-neutral-500 font-medium text-lg">
+                  <div className="flex items-center gap-2 text-muted font-medium text-lg">
                     <Building2 className="w-5 h-5" />
                     {currentJob.company}
                   </div>
@@ -173,14 +173,14 @@ export const JobFeed = () => {
                 <div className="relative z-10 flex flex-wrap justify-center gap-2 mb-6">
                   <Badge
                     variant="secondary"
-                    className="px-3 py-1.5 text-sm bg-white/80 backdrop-blur-sm border border-neutral-200 shadow-sm"
+                    className="px-3 py-1.5 text-sm bg-surface/80 backdrop-blur-sm border border-line shadow-sm"
                   >
-                    <MapPin className="w-3.5 h-3.5 mr-1.5 text-red-500" />
+                    <MapPin className="w-3.5 h-3.5 mr-1.5 text-danger-500" />
                     {currentJob.location}
                   </Badge>
                   <Badge
                     variant="secondary"
-                    className="px-3 py-1.5 text-sm bg-white/80 backdrop-blur-sm border border-neutral-200 shadow-sm capitalize"
+                    className="px-3 py-1.5 text-sm bg-surface/80 backdrop-blur-sm border border-line shadow-sm capitalize"
                   >
                     <Briefcase className="w-3.5 h-3.5 mr-1.5 text-blue-500" />
                     {currentJob.employment_type}
@@ -188,9 +188,9 @@ export const JobFeed = () => {
                   {(currentJob.salary_min || currentJob.salary_max) && (
                     <Badge
                       variant="success"
-                      className="px-3 py-1.5 text-sm shadow-sm bg-green-50 text-green-700 border-green-200"
+                      className="px-3 py-1.5 text-sm shadow-sm bg-success-50 text-success-700 border-green-200"
                     >
-                      <DollarSign className="w-3.5 h-3.5 mr-1 text-green-600" />
+                      <DollarSign className="w-3.5 h-3.5 mr-1 text-success-600" />
                       {currentJob.salary_min
                         ? `$${(currentJob.salary_min / 1000).toFixed(0)}k`
                         : ""}
@@ -208,12 +208,12 @@ export const JobFeed = () => {
               {/* Scrollable Content */}
               <div className="flex-1 overflow-y-auto px-8 py-2 custom-scrollbar">
                 <div className="space-y-4">
-                  <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    <span className="w-8 h-[1px] bg-neutral-300"></span>
+                  <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span className="w-8 h-[1px] bg-line"></span>
                     Job Description
-                    <span className="flex-1 h-[1px] bg-neutral-300"></span>
+                    <span className="flex-1 h-[1px] bg-line"></span>
                   </h3>
-                  <p className="text-neutral-600 leading-relaxed whitespace-pre-line text-base">
+                  <p className="text-ink-soft leading-relaxed whitespace-pre-line text-base">
                     {currentJob.description}
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export const JobFeed = () => {
                   variant="outline"
                   size="lg"
                   onClick={() => handleSwipe("pass")}
-                  className="h-14 rounded-2xl border-2 border-neutral-200 text-neutral-500 hover:border-red-500 hover:text-red-500 hover:bg-red-50 transition-all duration-300 text-lg font-medium group"
+                  className="h-14 rounded-2xl border-2 border-line text-muted hover:border-red-500 hover:text-danger-500 hover:bg-danger-50 transition-all duration-300 text-lg font-medium group"
                 >
                   <X className="w-6 h-6 mr-2 group-hover:scale-110 transition-transform" />
                   Pass

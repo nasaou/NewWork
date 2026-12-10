@@ -191,10 +191,10 @@ export const CandidateProfile = () => {
       {/* Header */}
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             My Profile
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             Manage your professional identity and CV sections.
           </p>
         </div>
@@ -227,7 +227,7 @@ export const CandidateProfile = () => {
       {/* Summary Block */}
       <Card className="group relative overflow-hidden">
         <div className="absolute top-0 left-0 w-1 h-full bg-brand-500" />
-        <h2 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-ink mb-4 flex items-center gap-2">
           <span className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
             <Briefcase className="w-4 h-4" />
           </span>
@@ -239,13 +239,13 @@ export const CandidateProfile = () => {
             onChange={(e) =>
               setProfile({ ...profile, summary: e.target.value })
             }
-            className="w-full min-h-[120px] p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-shadow resize-none"
+            className="w-full min-h-[120px] p-4 rounded-xl bg-paper border border-line text-ink focus:ring-2 focus:ring-brand-500 focus:outline-none transition-shadow resize-none"
             placeholder="Tell us about your professional journey..."
           />
         ) : (
-          <p className="text-neutral-700 leading-relaxed whitespace-pre-wrap">
+          <p className="text-ink-soft leading-relaxed whitespace-pre-wrap">
             {profile.summary || (
-              <span className="text-neutral-500 italic">
+              <span className="text-muted italic">
                 No summary provided yet.
               </span>
             )}
@@ -255,20 +255,20 @@ export const CandidateProfile = () => {
 
       {/* Job Preferences */}
       <Card>
-        <h2 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center gap-2">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+        <h2 className="text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+          <span className="w-8 h-8 rounded-lg bg-blue-50 text-brand-600 flex items-center justify-center">
             <DollarSign className="w-4 h-4" />
           </span>
           Job Preferences
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">
+            <label className="block text-sm font-medium text-ink-soft mb-1">
               Minimum Annual Salary Expectation
             </label>
             {isEditing ? (
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-neutral-500">
+                <span className="absolute left-3 top-2.5 text-muted">
                   $
                 </span>
                 <Input
@@ -288,7 +288,7 @@ export const CandidateProfile = () => {
                 />
               </div>
             ) : (
-              <p className="text-neutral-900 font-medium">
+              <p className="text-ink font-medium">
                 {profile.preferences.preferred_salary_min
                   ? `$${profile.preferences.preferred_salary_min.toLocaleString()}`
                   : "Not specified"}
@@ -298,7 +298,7 @@ export const CandidateProfile = () => {
 
           <div className="flex items-center gap-3">
             <div className="flex-1">
-              <label className="block text-sm font-medium text-neutral-700 mb-1">
+              <label className="block text-sm font-medium text-ink-soft mb-1">
                 Remote Work
               </label>
               {isEditing ? (
@@ -316,11 +316,11 @@ export const CandidateProfile = () => {
                         },
                       })
                     }
-                    className="w-4 h-4 text-brand-600 rounded border-neutral-300 focus:ring-brand-500"
+                    className="w-4 h-4 text-brand-600 rounded border-line focus:ring-brand-500"
                   />
                   <label
                     htmlFor="remote_pref"
-                    className="text-sm text-neutral-600"
+                    className="text-sm text-ink-soft"
                   >
                     I am open to remote work
                   </label>
@@ -347,8 +347,8 @@ export const CandidateProfile = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Skills */}
         <Card>
-          <h2 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+          <h2 className="text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-purple-50 text-brand-700 flex items-center justify-center">
               <Award className="w-4 h-4" />
             </span>
             Skills
@@ -372,7 +372,7 @@ export const CandidateProfile = () => {
               </Badge>
             ))}
             {profile.skills.length === 0 && !isEditing && (
-              <span className="text-neutral-500 italic text-sm">
+              <span className="text-muted italic text-sm">
                 No skills added.
               </span>
             )}
@@ -408,8 +408,8 @@ export const CandidateProfile = () => {
 
         {/* Languages */}
         <Card>
-          <h2 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-green-50 text-green-600 flex items-center justify-center">
+          <h2 className="text-lg font-semibold text-ink mb-4 flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-success-50 text-success-600 flex items-center justify-center">
               <Globe className="w-4 h-4" />
             </span>
             Languages
@@ -433,7 +433,7 @@ export const CandidateProfile = () => {
               </Badge>
             ))}
             {profile.languages.length === 0 && !isEditing && (
-              <span className="text-neutral-500 italic text-sm">
+              <span className="text-muted italic text-sm">
                 No languages added.
               </span>
             )}
@@ -471,7 +471,7 @@ export const CandidateProfile = () => {
       {/* Experience Section */}
       <section className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-xl font-bold text-neutral-900">
+          <h2 className="text-xl font-bold text-ink">
             Work Experience
           </h2>
           {isEditing && (
@@ -507,7 +507,7 @@ export const CandidateProfile = () => {
                           ),
                         }))
                       }
-                      className="absolute -top-2 -right-2 p-2 text-neutral-400 hover:text-red-500 transition-colors"
+                      className="absolute -top-2 -right-2 p-2 text-muted hover:text-danger-500 transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -548,7 +548,7 @@ export const CandidateProfile = () => {
                       onChange={(e) =>
                         updateExperience(index, "description", e.target.value)
                       }
-                      className="w-full min-h-[100px] p-3 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-neutral-900 focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none"
+                      className="w-full min-h-[100px] p-3 rounded-lg bg-paper border border-line text-sm text-ink focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none"
                       placeholder="Describe your responsibilities and achievements..."
                     />
                   </div>
@@ -556,18 +556,18 @@ export const CandidateProfile = () => {
                   <div className="relative pl-4 border-l-2 border-brand-100">
                     <div className="flex justify-between items-start mb-2">
                       <div>
-                        <h3 className="font-bold text-lg text-neutral-900">
+                        <h3 className="font-bold text-lg text-ink">
                           {exp.title}
                         </h3>
                         <p className="text-brand-600 font-medium">
                           {exp.company}
                         </p>
                       </div>
-                      <div className="text-sm text-neutral-500 bg-neutral-100 px-2 py-1 rounded-md">
+                      <div className="text-sm text-muted bg-surface-2 px-2 py-1 rounded-md">
                         {exp.startDate} — {exp.endDate || "Present"}
                       </div>
                     </div>
-                    <p className="text-neutral-600 text-sm leading-relaxed whitespace-pre-wrap">
+                    <p className="text-ink-soft text-sm leading-relaxed whitespace-pre-wrap">
                       {exp.description}
                     </p>
                   </div>
@@ -578,15 +578,15 @@ export const CandidateProfile = () => {
         </AnimatePresence>
 
         {profile.experience.length === 0 && (
-          <Card className="bg-neutral-50 border-dashed border-neutral-300 flex flex-col items-center justify-center py-12 text-center">
-            <div className="w-12 h-12 rounded-full bg-neutral-100 flex items-center justify-center mb-3 text-neutral-400">
+          <Card className="bg-paper border-dashed border-line flex flex-col items-center justify-center py-12 text-center">
+            <div className="w-12 h-12 rounded-full bg-surface-2 flex items-center justify-center mb-3 text-muted">
               <Briefcase className="w-6 h-6" />
             </div>
-            <p className="text-neutral-500 font-medium">
+            <p className="text-muted font-medium">
               No work experience added yet
             </p>
             {isEditing && (
-              <p className="text-sm text-neutral-500 mt-1">
+              <p className="text-sm text-muted mt-1">
                 Click "Add Position" to get started
               </p>
             )}
@@ -597,7 +597,7 @@ export const CandidateProfile = () => {
       {/* Education Section */}
       <section className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-xl font-bold text-neutral-900">Education</h2>
+          <h2 className="text-xl font-bold text-ink">Education</h2>
           {isEditing && (
             <Button
               size="sm"
@@ -632,7 +632,7 @@ export const CandidateProfile = () => {
                             ),
                           }))
                         }
-                        className="absolute top-2 right-2 p-1.5 text-neutral-400 hover:text-red-500 transition-colors"
+                        className="absolute top-2 right-2 p-1.5 text-muted hover:text-danger-500 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -664,11 +664,11 @@ export const CandidateProfile = () => {
                         <GraduationCap className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-neutral-900">
+                        <h3 className="font-bold text-ink">
                           {edu.school}
                         </h3>
-                        <p className="text-neutral-600 text-sm">{edu.degree}</p>
-                        <p className="text-neutral-400 text-xs mt-1">
+                        <p className="text-ink-soft text-sm">{edu.degree}</p>
+                        <p className="text-muted text-xs mt-1">
                           {edu.year}
                         </p>
                       </div>
@@ -681,8 +681,8 @@ export const CandidateProfile = () => {
         </div>
 
         {profile.education.length === 0 && (
-          <Card className="bg-neutral-50 border-dashed border-neutral-300 flex flex-col items-center justify-center py-8 text-center">
-            <p className="text-neutral-500 font-medium">
+          <Card className="bg-paper border-dashed border-line flex flex-col items-center justify-center py-8 text-center">
+            <p className="text-muted font-medium">
               No education history added
             </p>
           </Card>

@@ -25,14 +25,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const variants = {
       primary:
-        "bg-brand-600 text-neutral-900 hover:bg-brand-700 shadow-sm border border-transparent",
+        "bg-brand-500 text-on-brand hover:bg-brand-600 dark:hover:bg-brand-300 shadow-sm border border-transparent",
       secondary:
-        "bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 hover:border-neutral-300 shadow-sm",
+        "bg-surface text-ink border border-line hover:bg-surface-2 shadow-sm",
       ghost:
-        "bg-transparent text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
-      danger: "bg-red-600 text-white hover:bg-red-700 shadow-sm",
+        "bg-transparent text-muted hover:bg-surface-2 hover:text-ink border border-transparent",
+      danger:
+        "bg-danger-500 text-on-danger hover:bg-danger-600 shadow-sm border border-transparent",
       outline:
-        "bg-transparent border border-neutral-200 text-neutral-700 hover:border-neutral-400",
+        "bg-transparent border border-line text-ink-soft hover:border-brand-500 hover:text-brand-600",
     };
 
     const sizes = {
@@ -44,10 +45,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button
         ref={ref}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+        whileHover={{ y: -1 }}
+        whileTap={{ y: 0 }}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-50 disabled:pointer-events-none",
           variants[variant],
           sizes[size],
           className

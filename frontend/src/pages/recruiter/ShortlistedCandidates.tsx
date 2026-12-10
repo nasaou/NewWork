@@ -188,10 +188,10 @@ export const ShortlistedCandidates = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+          <h1 className="text-3xl font-bold text-ink tracking-tight">
             Shortlisted Candidates
           </h1>
-          <p className="text-neutral-500 mt-2">
+          <p className="text-muted mt-2">
             Manage your shortlisted candidates across all jobs
           </p>
         </div>
@@ -224,14 +224,14 @@ export const ShortlistedCandidates = () => {
                           {match.candidate.name.charAt(0)}
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-neutral-900">
+                          <h3 className="text-xl font-bold text-ink">
                             {match.candidate.name}
                           </h3>
-                          <div className="flex items-center gap-2 text-sm text-neutral-500 mt-1">
+                          <div className="flex items-center gap-2 text-sm text-muted mt-1">
                             <Mail className="w-3.5 h-3.5" />
                             {match.candidate.email}
                           </div>
-                          <div className="flex items-center gap-2 text-sm text-neutral-500 mt-1">
+                          <div className="flex items-center gap-2 text-sm text-muted mt-1">
                             <Briefcase className="w-3.5 h-3.5" />
                             For:{" "}
                             <Link
@@ -244,9 +244,9 @@ export const ShortlistedCandidates = () => {
                         </div>
                       </div>
 
-                      <div className="pt-6 border-t border-neutral-100">
+                      <div className="pt-6 border-t border-line">
                         <div className="flex items-center justify-between mb-4">
-                          <span className="text-sm font-medium text-neutral-700">
+                          <span className="text-sm font-medium text-ink-soft">
                             Status
                           </span>
                           <Badge variant="brand">{match.status}</Badge>
@@ -254,12 +254,12 @@ export const ShortlistedCandidates = () => {
 
                         <div className="flex gap-2 mb-4">
                           {match.status === "hired" ? (
-                            <div className="w-full p-2 bg-green-50 border border-green-200 rounded-md flex items-center justify-center gap-2 text-green-700 font-medium">
+                            <div className="w-full p-2 bg-success-50 border border-green-200 rounded-md flex items-center justify-center gap-2 text-success-700 font-medium">
                               <CheckCircle className="w-5 h-5" />
                               Hired
                             </div>
                           ) : match.status === "rejected" ? (
-                            <div className="w-full p-2 bg-red-50 border border-red-200 rounded-md flex items-center justify-center gap-2 text-red-700 font-medium">
+                            <div className="w-full p-2 bg-danger-50 border border-red-200 rounded-md flex items-center justify-center gap-2 text-danger-600 font-medium">
                               <XCircle className="w-5 h-5" />
                               Rejected
                             </div>
@@ -284,7 +284,7 @@ export const ShortlistedCandidates = () => {
                               <Button
                                 variant="danger"
                                 size="sm"
-                                className="flex-1 gap-1.5 bg-red-50 text-red-600 hover:bg-red-100 border-red-200 shadow-none"
+                                className="flex-1 gap-1.5 bg-danger-50 text-danger-600 hover:bg-danger-50 border-red-200 shadow-none"
                                 onClick={() =>
                                   handleStatusUpdate(
                                     match.id,
@@ -316,14 +316,14 @@ export const ShortlistedCandidates = () => {
                     </div>
 
                     {/* Right Column: Profile Details */}
-                    <div className="md:w-2/3 border-l border-neutral-100 pl-0 md:pl-8 space-y-6">
+                    <div className="md:w-2/3 border-l border-line pl-0 md:pl-8 space-y-6">
                       {/* Summary */}
                       {profile.summary && (
                         <div>
-                          <h4 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-2 flex items-center gap-2">
+                          <h4 className="text-sm font-semibold text-ink uppercase tracking-wider mb-2 flex items-center gap-2">
                             <User className="w-4 h-4" /> About
                           </h4>
-                          <p className="text-neutral-600 leading-relaxed">
+                          <p className="text-ink-soft leading-relaxed">
                             {profile.summary}
                           </p>
                         </div>
@@ -332,23 +332,23 @@ export const ShortlistedCandidates = () => {
                       {/* Experience */}
                       {profile.experience && profile.experience.length > 0 && (
                         <div>
-                          <h4 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                          <h4 className="text-sm font-semibold text-ink uppercase tracking-wider mb-3 flex items-center gap-2">
                             <Briefcase className="w-4 h-4" /> Experience
                           </h4>
                           <div className="space-y-4">
                             {profile.experience.map((exp) => (
                               <div
                                 key={exp.id}
-                                className="relative pl-4 border-l-2 border-neutral-100"
+                                className="relative pl-4 border-l-2 border-line"
                               >
-                                <div className="font-medium text-neutral-900">
+                                <div className="font-medium text-ink">
                                   {exp.title}
                                 </div>
-                                <div className="text-sm text-neutral-500 mb-1">
+                                <div className="text-sm text-muted mb-1">
                                   {exp.company} • {exp.startDate} -{" "}
                                   {exp.endDate}
                                 </div>
-                                <p className="text-sm text-neutral-600">
+                                <p className="text-sm text-ink-soft">
                                   {exp.description}
                                 </p>
                               </div>
@@ -360,14 +360,14 @@ export const ShortlistedCandidates = () => {
                       {/* Skills */}
                       {profile.skills && profile.skills.length > 0 && (
                         <div>
-                          <h4 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                          <h4 className="text-sm font-semibold text-ink uppercase tracking-wider mb-3 flex items-center gap-2">
                             <Award className="w-4 h-4" /> Skills
                           </h4>
                           <div className="flex flex-wrap gap-2">
                             {profile.skills.map((skill, index) => (
                               <span
                                 key={index}
-                                className="px-2.5 py-1 bg-neutral-100 text-neutral-700 rounded-md text-sm font-medium"
+                                className="px-2.5 py-1 bg-surface-2 text-ink-soft rounded-md text-sm font-medium"
                               >
                                 {skill}
                               </span>
@@ -379,7 +379,7 @@ export const ShortlistedCandidates = () => {
                       {/* Education */}
                       {profile.education && profile.education.length > 0 && (
                         <div>
-                          <h4 className="text-sm font-semibold text-neutral-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                          <h4 className="text-sm font-semibold text-ink uppercase tracking-wider mb-3 flex items-center gap-2">
                             <GraduationCap className="w-4 h-4" /> Education
                           </h4>
                           <div className="space-y-3">
@@ -389,14 +389,14 @@ export const ShortlistedCandidates = () => {
                                 className="flex justify-between items-start"
                               >
                                 <div>
-                                  <div className="font-medium text-neutral-900">
+                                  <div className="font-medium text-ink">
                                     {edu.school}
                                   </div>
-                                  <div className="text-sm text-neutral-500">
+                                  <div className="text-sm text-muted">
                                     {edu.degree}
                                   </div>
                                 </div>
-                                <div className="text-sm text-neutral-400">
+                                <div className="text-sm text-muted">
                                   {edu.year}
                                 </div>
                               </div>
@@ -412,14 +412,14 @@ export const ShortlistedCandidates = () => {
           })}
         </motion.div>
       ) : (
-        <div className="text-center py-12 bg-neutral-50 rounded-lg border border-neutral-100">
-          <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
-            <User className="w-8 h-8 text-neutral-400" />
+        <div className="text-center py-12 bg-paper rounded-lg border border-line">
+          <div className="bg-surface w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <User className="w-8 h-8 text-muted" />
           </div>
-          <h3 className="text-lg font-medium text-neutral-900">
+          <h3 className="text-lg font-medium text-ink">
             No shortlisted candidates
           </h3>
-          <p className="text-neutral-500 mt-1 max-w-sm mx-auto">
+          <p className="text-muted mt-1 max-w-sm mx-auto">
             Candidates you shortlist will appear here. Go to your jobs to review
             applicants.
           </p>

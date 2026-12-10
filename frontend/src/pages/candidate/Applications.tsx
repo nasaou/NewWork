@@ -76,23 +76,23 @@ export const Applications = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-neutral-900 tracking-tight">
+        <h1 className="text-3xl font-bold text-ink tracking-tight">
           My Applications
         </h1>
-        <p className="text-neutral-500 mt-2">
+        <p className="text-muted mt-2">
           Track the status of your job applications.
         </p>
       </div>
 
       {applications.length === 0 ? (
         <Card className="p-12 text-center">
-          <div className="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-6 text-neutral-400">
+          <div className="w-16 h-16 bg-surface-2 rounded-full flex items-center justify-center mx-auto mb-6 text-muted">
             <Briefcase className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-neutral-900 mb-2">
+          <h3 className="text-lg font-bold text-ink mb-2">
             No applications yet
           </h3>
-          <p className="text-neutral-500 mb-6 max-w-md mx-auto">
+          <p className="text-muted mb-6 max-w-md mx-auto">
             You haven't applied to any jobs yet. Start swiping to find your next
             opportunity!
           </p>
@@ -123,10 +123,10 @@ export const Applications = () => {
                   <div className="flex-1">
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                       <div>
-                        <h3 className="text-xl font-bold text-neutral-900 group-hover:text-brand-600 transition-colors">
+                        <h3 className="text-xl font-bold text-ink group-hover:text-brand-600 transition-colors">
                           {app.job.title}
                         </h3>
-                        <div className="flex items-center gap-2 text-neutral-500 font-medium mt-1">
+                        <div className="flex items-center gap-2 text-muted font-medium mt-1">
                           <Building2 className="w-4 h-4" />
                           {app.job.company}
                         </div>
@@ -147,7 +147,7 @@ export const Applications = () => {
                       </Badge>
                     </div>
 
-                    <div className="flex flex-wrap gap-y-2 gap-x-4 text-sm text-neutral-500 mb-4">
+                    <div className="flex flex-wrap gap-y-2 gap-x-4 text-sm text-muted mb-4">
                       <div className="flex items-center gap-1.5">
                         <MapPin className="w-4 h-4" />
                         {app.job.location}
