@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import {
   Layers,
-  ShieldCheck,
+  UserCheck,
   SlidersHorizontal,
+  ShieldCheck,
   MessagesSquare,
   BarChart3,
-  UserCheck,
 } from "lucide-react";
 
 const features = [
@@ -43,51 +43,41 @@ const features = [
     icon: BarChart3,
     title: "Dashboards for both sides",
     description:
-      "Recruiters get their pipeline, status breakdown and top jobs by applicants. Candidates get their swipe history and application status.",
+      "Recruiters get their pipeline, status breakdown and top jobs by applicants. Candidates get their application status and profile completeness.",
   },
 ];
 
 export const Features = () => {
   return (
-    <section id="features" className="py-24 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-2xl mb-16">
+    <section id="features" className="border-y border-line bg-paper py-24">
+      <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <div className="max-w-2xl">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-neutral-900 tracking-tight mb-4"
+            className="display-2"
           >
             What the app actually does.
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-neutral-600"
-          >
+          <p className="lede mt-4">
             Every item below is wired to the API in this repository.
-          </motion.p>
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: index * 0.05, duration: 0.4 }}
-              className="group p-8 bg-white hover:bg-neutral-50 transition-colors duration-200"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: index * 0.04, duration: 0.35 }}
+              className="bg-surface p-7 transition-colors hover:bg-surface-2/60"
             >
-              <feature.icon className="w-6 h-6 text-brand-600 mb-6" />
-              <h3 className="text-lg font-semibold text-neutral-900 mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-neutral-600 leading-relaxed">
-                {feature.description}
-              </p>
+              <feature.icon className="h-5 w-5 text-brand-500" />
+              <h3 className="title-2 mt-5">{feature.title}</h3>
+              <p className="body-copy mt-2">{feature.description}</p>
             </motion.div>
           ))}
         </div>

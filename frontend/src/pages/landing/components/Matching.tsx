@@ -11,13 +11,13 @@ const weights = [
     label: "Title",
     value: 30,
     detail:
-      "Words from the job title found in your summary and experience. Exact title match takes the full share.",
+      "Words from the job title found in your summary and experience. An exact title match takes the full share.",
   },
   {
     label: "Location",
     value: 10,
     detail:
-      "Remote roles score full marks. Otherwise your location or a saved preferred location has to appear.",
+      "Remote roles score full marks. Otherwise your location, or a saved preferred location, has to appear.",
   },
   {
     label: "Education",
@@ -28,52 +28,46 @@ const weights = [
 
 export const Matching = () => {
   return (
-    <section id="matching" className="py-24 bg-neutral-50">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-16 items-start">
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+    <section id="matching" className="bg-surface py-24">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="display-2"
+          >
+            The match score, in full.
+          </motion.h2>
+          <p className="lede mt-5">
+            Matching is a readable scoring function, not a model. It runs in one
+            service, and the breakdown a candidate sees is the one the recruiter
+            sees on their side.
+          </p>
+          <p className="mt-6 font-mono text-xs text-muted">
+            backend/app/Services/MatchingService.php
+          </p>
+        </div>
+
+        <div className="border-t border-line">
+          {weights.map((weight, index) => (
+            <motion.div
+              key={weight.label}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl font-bold text-neutral-900 tracking-tight mb-4"
+              transition={{ delay: index * 0.05 }}
+              className="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-1 border-b border-line py-6"
             >
-              The match score, in full.
-            </motion.h2>
-            <p className="text-lg text-neutral-600 mb-6">
-              Matching is a readable scoring function, not a model. It runs in
-              one service, and the same breakdown you see here is what the
-              recruiter sees on their side.
-            </p>
-            <p className="text-sm text-neutral-500">
-              Source: <code className="text-neutral-700">backend/app/Services/MatchingService.php</code>
-            </p>
-          </div>
-
-          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {weights.map((weight, index) => (
-              <motion.div
-                key={weight.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="py-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 items-baseline"
-              >
-                <span className="text-3xl font-semibold text-neutral-900 tabular-nums w-16">
-                  {weight.value}
-                </span>
-                <div>
-                  <div className="font-semibold text-neutral-900">
-                    {weight.label}
-                  </div>
-                  <p className="text-neutral-600 text-sm mt-1">
-                    {weight.detail}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              <span className="numeral w-14 text-3xl font-semibold text-ink">
+                {weight.value}
+              </span>
+              <div>
+                <div className="title-2">{weight.label}</div>
+                <p className="body-copy mt-1">{weight.detail}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

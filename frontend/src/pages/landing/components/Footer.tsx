@@ -9,28 +9,25 @@ const productLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="bg-neutral-900 text-neutral-400 py-14">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid md:grid-cols-4 gap-10 mb-12">
-          <div className="col-span-1 md:col-span-2">
-            <Link to="/" className="block mb-4">
-              <Logo textClassName="text-white" boxClassName="w-8 h-8" />
+    <footer className="border-t border-line bg-paper py-14">
+      <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <div className="mb-12 grid gap-10 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <Link to="/" className="block">
+              <Logo />
             </Link>
-            <p className="text-sm max-w-xs leading-relaxed">
+            <p className="body-copy mt-4 max-w-xs">
               A two-sided job board: swipe to discover, apply with a real
               profile, talk to the person hiring.
             </p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Product</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="meta-label">Product</h4>
+            <ul className="mt-4 space-y-2 text-sm">
               {productLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="hover:text-white transition-colors"
-                  >
+                  <a href={link.href} className="text-ink-soft hover:text-brand-600">
                     {link.label}
                   </a>
                 </li>
@@ -39,18 +36,15 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Account</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="meta-label">Account</h4>
+            <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <Link to="/login" className="hover:text-white transition-colors">
+                <Link to="/login" className="text-ink-soft hover:text-brand-600">
                   Sign in
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/register"
-                  className="hover:text-white transition-colors"
-                >
+                <Link to="/register" className="text-ink-soft hover:text-brand-600">
                   Create account
                 </Link>
               </li>
@@ -58,13 +52,13 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-muted md:flex-row">
           <p>© {new Date().getFullYear()} NewWork</p>
           <a
             href="https://github.com/nasaou/NewWork"
-            className="hover:text-white transition-colors"
             target="_blank"
             rel="noreferrer"
+            className="hover:text-brand-600"
           >
             Source on GitHub
           </a>

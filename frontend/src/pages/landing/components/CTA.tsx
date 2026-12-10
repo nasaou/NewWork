@@ -4,34 +4,32 @@ import { Button } from "../../../components/ui/Button";
 
 export const CTA = () => {
   return (
-    <section className="py-28 bg-white">
-      <div className="max-w-4xl mx-auto px-6 md:px-12">
+    <section className="bg-paper py-24">
+      <div className="mx-auto max-w-4xl px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl border border-neutral-200 bg-neutral-50 px-8 py-14 md:px-16 text-center"
+          className="rounded-3xl border border-line bg-surface px-8 py-14 text-center md:px-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-            Two ways in.
-          </h2>
-          <p className="text-lg text-neutral-600 mb-10 max-w-xl mx-auto">
+          <h2 className="display-2">Two ways in.</h2>
+          <p className="lede mx-auto mt-4 max-w-xl">
             Looking for work: build a profile, then swipe. Hiring: post a role
             and rank the candidates who liked it by their match score.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               onClick={() => (window.location.href = "/register")}
-              className="h-12 px-8 text-base"
+              className="h-12 px-7 text-base"
             >
               Create an account
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button
               variant="secondary"
               onClick={() => (window.location.href = "/login")}
-              className="h-12 px-8 text-base bg-white hover:bg-neutral-100 border-neutral-200"
+              className="h-12 px-7 text-base"
             >
               Sign in
             </Button>
