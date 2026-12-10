@@ -14,6 +14,7 @@ import {
 import { cn } from "../../lib/utils";
 import { motion } from "framer-motion";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface SidebarProps {
   className?: string;
@@ -53,12 +54,12 @@ export const Sidebar = ({ className, onMobileClose }: SidebarProps) => {
       initial={{ x: -20, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       className={cn(
-        "flex w-64 flex-col border-r border-neutral-200 bg-neutral-50/50 backdrop-blur-xl h-screen fixed left-0 top-0 z-50",
+        "fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-line bg-paper/95 backdrop-blur-xl",
         className
       )}
     >
       {/* Logo */}
-      <div className="p-6 border-b border-neutral-200/50 flex justify-between items-center">
+      <div className="p-6 border-b border-line flex justify-between items-center">
         <Logo boxClassName="w-8 h-8" />
       </div>
 
@@ -73,8 +74,8 @@ export const Sidebar = ({ className, onMobileClose }: SidebarProps) => {
               cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group",
                 isActive
-                  ? "bg-white text-brand-600 shadow-sm border border-neutral-100"
-                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                  ? "border border-line bg-surface text-brand-600 shadow-sm"
+                  : "text-ink-soft hover:bg-surface-2 hover:text-ink"
               )
             }
           >
@@ -85,7 +86,7 @@ export const Sidebar = ({ className, onMobileClose }: SidebarProps) => {
                     "w-5 h-5 transition-colors",
                     isActive
                       ? "text-brand-500"
-                      : "text-neutral-500 group-hover:text-neutral-600"
+                      : "text-muted group-hover:text-ink-soft"
                   )}
                 />
                 {link.label}
@@ -96,27 +97,30 @@ export const Sidebar = ({ className, onMobileClose }: SidebarProps) => {
       </nav>
 
       {/* User Profile & Logout */}
-      <div className="p-4 border-t border-neutral-200/50">
-        <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-white border border-neutral-200 shadow-sm mb-3">
+      <div className="p-4 border-t border-line">
+        <div className="flex items-center gap-3 px-3 py-3 mb-3 rounded-xl border border-line bg-surface shadow-sm">
           <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-xs">
             {user?.name?.[0] || "U"}
           </div>
           <div className="flex-1 overflow-hidden">
-            <p className="text-sm font-medium text-neutral-900 truncate">
+            <p className="truncate text-sm font-medium text-ink">
               {user?.name}
             </p>
-            <p className="text-xs text-neutral-500 truncate capitalize">
+            <p className="truncate text-xs capitalize text-muted">
               {user?.role}
             </p>
           </div>
         </div>
-        <button
-          onClick={handleLogout}
-          className="flex items-center gap-2 w-full px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-        >
-          <LogOut className="w-4 h-4" />
-          Sign Out
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleLogout}
+            className="flex flex-1 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-danger-500 transition-colors hover:bg-danger-50"
+          >
+            <LogOut className="w-4 h-4" />
+            Sign out
+          </button>
+          <ThemeToggle />
+        </div>
       </div>
     </motion.aside>
   );

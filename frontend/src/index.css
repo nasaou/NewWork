@@ -2,60 +2,136 @@
 @plugin "@tailwindcss/forms";
 
 /*
- * Design tokens.
+ * NewWork theme.
  *
- * Tailwind CSS 4 reads the theme from this file. There is no
- * tailwind.config.js: a JS config is ignored unless it is pulled in with
- * @config, which is why the palette below lives here.
+ * Palette: ink and ember on bone paper. Warm neutrals instead of the usual
+ * blue-grey dashboard, one saturated accent (ember) for anything the user can
+ * act on, moss for positive states only, crimson for destructive ones.
  *
- * The values are the ones documented in STYLE_GUIDE.md. Change them in both
- * places or the guide stops describing the product.
+ * Dark mode is wired by class: the `dark` class on <html> switches the
+ * semantic tokens below, and every component reads tokens rather than raw
+ * colours. Tailwind CSS 4 reads the theme from this file; there is no
+ * tailwind.config.js.
  */
-@theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
 
-  /* Brand blue: primary actions, active states, focus rings. */
-  --color-brand-50: #eff4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-200: #bfd3fe;
-  --color-brand-300: #93bbfd;
-  --color-brand-400: #609afa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-  --color-brand-950: #172554;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Neutrals: slate, for text, borders and page background. */
-  --color-neutral-50: #f8fafc;
-  --color-neutral-100: #f1f5f9;
-  --color-neutral-200: #e2e8f0;
-  --color-neutral-300: #cbd5e1;
-  --color-neutral-400: #94a3b8;
-  --color-neutral-500: #64748b;
-  --color-neutral-600: #475569;
-  --color-neutral-700: #334155;
-  --color-neutral-800: #1e293b;
-  --color-neutral-900: #0f172a;
-  --color-neutral-950: #020617;
+:root {
+  --paper: #faf6ef;
+  --surface: #ffffff;
+  --surface-2: #f4ede3;
+  --line: #e6dccc;
+  --ink: #191510;
+  --ink-soft: #3d362e;
+  --muted: #6e6459;
+  --inverse: #17140f;
+  --on-inverse: #f6f0e6;
+  --on-brand: #ffffff;
+  --on-danger: #ffffff;
 
-  /* Success green: positive outcomes only (hired, shortlisted). */
-  --color-success-50: #f0fdf4;
-  --color-success-100: #dcfce7;
-  --color-success-200: #bbf7d0;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
+  --brand-50: #fdf2e8;
+  --brand-100: #fbe0c8;
+  --brand-200: #f6c39b;
+  --brand-300: #ee9f66;
+  --brand-400: #e57b3c;
+  --brand-500: #c2410c;
+  --brand-600: #9a3412;
+  --brand-700: #7c2d12;
+  --brand-800: #5c2210;
+  --brand-900: #431a0c;
+  --brand-950: #2a1007;
 
-  --shadow-premium: 0 0 0 1px rgb(0 0 0 / 0.03), 0 2px 8px rgb(0 0 0 / 0.04),
-    0 12px 24px rgb(0 0 0 / 0.04);
-  --shadow-float: 0 20px 40px -10px rgb(0 0 0 / 0.08);
+  --success-50: #edf4ee;
+  --success-100: #d6e9d9;
+  --success-200: #b3d6ba;
+  --success-500: #3e7a52;
+  --success-600: #326443;
+  --success-700: #285034;
+
+  --danger-50: #fbedeC;
+  --danger-500: #b3261e;
+  --danger-600: #8f1d17;
+}
+
+.dark {
+  --paper: #12100c;
+  --surface: #1a1712;
+  --surface-2: #221e17;
+  --line: #332c23;
+  --ink: #f6f0e6;
+  --ink-soft: #d8cfc2;
+  --muted: #9a8f82;
+  --inverse: #f6f0e6;
+  --on-inverse: #17140f;
+  --on-brand: #1b1108;
+  --on-danger: #1d0b0a;
+
+  --brand-50: #2a1007;
+  --brand-100: #431a0c;
+  --brand-200: #5c2210;
+  --brand-300: #ee9f66;
+  --brand-400: #e57b3c;
+  --brand-500: #e2703a;
+  --brand-600: #c2410c;
+  --brand-700: #fbe0c8;
+
+  --success-50: #16261b;
+  --success-100: #1e3325;
+  --success-200: #285034;
+  --success-500: #6bb183;
+  --success-600: #4e9368;
+  --success-700: #b3d6ba;
+
+  --danger-50: #2a1512;
+  --danger-500: #e8685f;
+  --danger-600: #f08a83;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-brand: var(--on-brand);
+  --color-on-danger: var(--on-danger);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+
+  --color-danger-50: var(--danger-50);
+  --color-danger-500: var(--danger-500);
+  --color-danger-600: var(--danger-600);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-display: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+
+  --shadow-card: 0 1px 2px rgb(25 21 16 / 0.04), 0 8px 24px -12px rgb(25 21 16 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(25 21 16 / 0.05), 0 24px 48px -24px rgb(25 21 16 / 0.25);
 
   --animate-fade-in: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --animate-slide-up: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-scale-in: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes fadeIn {
     0% {
@@ -76,34 +152,90 @@
       opacity: 1;
     }
   }
-
-  @keyframes scaleIn {
-    0% {
-      transform: scale(0.95);
-      opacity: 0;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-neutral-50 text-neutral-900 antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply text-neutral-900;
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* Type scale. Sizes live here, not in every component. */
+@layer components {
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+
+  .title-1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .title-2 {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .body-copy {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .meta-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .numeral {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 }

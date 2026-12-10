@@ -10,13 +10,13 @@ export const MainLayout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-neutral-50 font-sans text-neutral-900 selection:bg-brand-100 selection:text-brand-900">
+    <div className="min-h-screen bg-paper font-sans text-ink selection:bg-brand-100 selection:text-brand-900">
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-neutral-200 sticky top-0 z-40">
+      <div className="md:hidden flex items-center justify-between p-4 bg-surface border-b border-line sticky top-0 z-40">
         <Logo />
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors"
+          className="p-2 text-ink-soft hover:bg-surface-2 rounded-lg transition-colors"
         >
           {isMobileMenuOpen ? (
             <X className="w-6 h-6" />
