@@ -1,136 +1,154 @@
-# NewWork Job Board
+# NewWork
 
-NewWork is a modern, interactive job board application that connects recruiters and candidates through a streamlined, intuitive interface. It features a Tinder-style swipe mechanism for job discovery, real-time messaging, and comprehensive dashboards for both roles.
+A two-sided job board. Candidates swipe through open roles one card at a time,
+and a like applies to that role with the profile they already built. Recruiters
+post jobs, see who liked them, rank every candidate by a match score they can
+read, and open a thread with anyone worth talking to.
 
-## 🚀 Tech Stack
+The swipe is not decoration. Interest arrives before the form, so a recruiter
+sees who wants the job before anybody fills in an application.
 
-### Backend
-- **Framework:** Laravel 11
-- **Database:** MySQL
-- **Authentication:** Laravel Sanctum
-- **API:** RESTful JSON API
+## What is in the app
 
-### Frontend
-- **Framework:** React 18
-- **Build Tool:** Vite
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **Charts:** Recharts
+**Candidates**
 
-## ✨ Key Features
+- Swipe deck: one job per card, pass or like. The feed never repeats a job you
+  already swiped.
+- Applying is the like. The API refuses it until your summary, skills,
+  experience and education are filled in, so recruiters never receive an empty
+  application.
+- A match score per job, broken down into skills, title, location and
+  education, including the skills you are missing.
+- Application history and status, plus a thread with any recruiter who
+  contacted you.
 
-### For Candidates
-- **Job Swiping:** "Tinder-style" card interface to Like or Pass on jobs.
-- **Profile Management:** Create a professional profile with skills, experience, and education.
-- **Application Tracking:** View status of applied jobs (Shortlisted, Interviewing, Hired, etc.).
-- **Real-time Messaging:** Chat directly with recruiters who have contacted you.
-- **Dashboard:** View personalized stats and application history.
+**Recruiters**
 
-### For Recruiters
-- **Job Management:** Post, edit, and manage job listings.
-- **Candidate Matching:** View AI-powered matches for your jobs.
-- **Applicant Tracking:** Shortlist, reject, or mark candidates as hired.
-- **Shortlisted View:** Dedicated page to manage top talent.
-- **Statistics:** Visual insights into job performance and applicant data.
-- **Direct Messaging:** Initiate conversations with promising candidates.
+- Post, edit, close and delete your own jobs.
+- See who liked a job, and rank every candidate in the database for that job by
+  match score.
+- Shortlist, reject, contact or mark a candidate hired. Marking someone hired
+  closes the job.
+- Pipeline dashboard: open jobs, applicants, shortlisted count, status
+  breakdown and top jobs by applicants.
+- Start a conversation with a candidate on one of your jobs.
 
-## 🛠️ Prerequisites
+## Stack
 
-Before running the project, ensure you have the following installed:
-- [PHP](https://www.php.net/) (>= 8.2)
-- [Composer](https://getcomposer.org/)
-- [Node.js](https://nodejs.org/) (>= 18)
-- [MySQL](https://www.mysql.com/)
+Versions come from `backend/composer.json` and `frontend/package.json`.
 
-## 📦 Installation & Setup
+| Layer | What |
+| --- | --- |
+| API | Laravel 12, PHP 8.2+ |
+| Auth | Laravel Sanctum, bearer tokens |
+| Database | SQLite for local work and tests, PostgreSQL for anything shared |
+| Frontend | React 19, TypeScript 5.9, Vite 7 (rolldown) |
+| Styling | Tailwind CSS 4, tokens in `frontend/src/index.css` |
+| UI | React Router 7, Framer Motion, Recharts, Lucide icons |
 
-### 1. Backend Setup
+## Run it locally
 
-Navigate to the `backend` directory:
+You need PHP 8.2+, Composer, and Node 20.19+ or 22.12+.
+
+**API**
+
 ```bash
 cd backend
-```
-
-Install PHP dependencies:
-```bash
 composer install
-```
-
-Configure environment variables:
-```bash
 cp .env.example .env
-```
-*Update `.env` with your database credentials (DB_DATABASE, DB_USERNAME, DB_PASSWORD).*
-
-Generate application key:
-```bash
 php artisan key:generate
-```
-
-Run database migrations and seeders (creates test users and data):
-```bash
+touch database/database.sqlite   # skip if you point .env at PostgreSQL
 php artisan migrate --seed
+php artisan serve                # http://localhost:8000
 ```
 
-Start the backend server:
-```bash
-php artisan serve
-```
-*The API will be available at `http://localhost:8000`.*
+**Web app**
 
-### 2. Frontend Setup
-
-Open a new terminal and navigate to the `frontend` directory:
 ```bash
 cd frontend
-```
-
-Install JavaScript dependencies:
-```bash
 npm install
+cp .env.example .env             # only needed if the API is not on :8000
+npm run dev                      # http://localhost:5173
 ```
 
-Start the development server:
+`php artisan migrate --seed` creates demo data so both sides have something to
+look at: one recruiter, one candidate, their jobs and applications. See
+`backend/database/seeders/DatabaseSeeder.php`. Those accounts exist for local
+development; delete or change them before this runs anywhere public.
+
+## Configuration
+
+| Variable | Where | What it does |
+| --- | --- | --- |
+| `DB_CONNECTION` | `backend/.env` | `sqlite` by default. Use `pgsql` with the commented block in `.env.example` for PostgreSQL. |
+| `APP_URL` | `backend/.env` | Public URL of the API. |
+| `CORS_ALLOWED_ORIGINS` | `backend/.env` | Comma-separated browser origins allowed to call the API. Defaults to the Vite dev server. |
+| `VITE_API_URL` | `frontend/.env` | API base URL including `/api`. Defaults to `http://localhost:8000/api`. |
+
+## How the match score works
+
+Matching is one scoring function, not a model. It lives in
+`backend/app/Services/MatchingService.php`.
+
+| Weight | Signal |
+| --- | --- |
+| 50 | Skills shared between the job and the profile. Missing skills are listed by name. |
+| 30 | Words from the job title found in the candidate's summary and experience. An exact title match takes all 30. |
+| 10 | Location: remote roles score full marks, otherwise the location has to appear in the profile or a saved preference. |
+| 10 | Education history present. |
+
+Scores are stored per job and candidate in `job_matches`, so a recruiter's
+shortlist survives a recompute.
+
+## API
+
+Every endpoint is listed in [docs/api.md](docs/api.md). Authentication is a
+bearer token from `POST /api/auth/login`, sent as
+`Authorization: Bearer <token>`.
+
+## Repository layout
+
+```
+backend/                 Laravel API
+  app/Http/Controllers/  One controller per area: auth, jobs, applications, swipes, chat, dashboards
+  app/Models/            Eloquent models
+  app/Services/          MatchingService
+  database/migrations/   Schema
+  routes/api.php         Every route, with its auth and role rules
+frontend/                React app
+  src/pages/             Landing, auth, candidate and recruiter screens
+  src/components/ui/     Button, Card, Input, Badge, Sidebar, Logo
+  src/index.css          Design tokens and base styles
+  src/lib/api.ts         Axios client and token handling
+docs/                    Architecture notes and the API reference
+```
+
+## Tests and checks
+
 ```bash
-npm run dev
-```
-*The application will be available at `http://localhost:5173`.*
-
-## 🔑 Default Test Accounts
-
-The database seeder creates the following default accounts for testing:
-
-**Recruiter:**
-- **Email:** `recruiter@newwork.com`
-- **Password:** `password`
-
-**Candidate:**
-- **Email:** `candidate@newwork.com`
-- **Password:** `password`
-
-## 📂 Project Structure
-
-```
-newWork/
-├── backend/           # Laravel API
-│   ├── app/           # Controllers, Models, Services
-│   ├── database/      # Migrations, Factories, Seeders
-│   └── routes/        # API Routes
-├── frontend/          # React Application
-│   ├── src/
-│   │   ├── components/# Reusable UI components
-│   │   ├── layouts/   # Page layouts (Main, Guest)
-│   │   ├── pages/     # Application pages (Recruiter, Candidate, Public)
-│   │   └── lib/       # Utilities and API configuration
-└── README.md          # This file
+cd backend && php artisan test     # PHPUnit, SQLite in memory
+cd frontend && npm run typecheck   # tsc, no emit
+cd frontend && npm run build       # typecheck and production build
 ```
 
-## 🤝 Contributing
+The test suite currently holds Laravel's example tests; feature coverage for
+the swipe and application rules is the next thing to write.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## Status
+
+Built and working: auth, jobs, swiping, applying, matching, shortlisting,
+messaging, dashboards.
+
+Not built yet:
+
+- Real-time messaging. The thread refreshes on request; there is no broadcast
+  channel yet.
+- Password reset. The login screen has no recovery path.
+- CV or file uploads.
+- Pagination or infinite scroll in the swipe deck.
+- Deployment configuration (containers, CI, environment provisioning).
+
+## License
+
+No license file yet, so all rights are reserved by default. Add one before
+anyone else is expected to use this code.

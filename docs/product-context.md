@@ -1,4 +1,4 @@
-# Project Context for AI Rapport Generation
+# Product context
 
 ## 1. Project Overview
 
@@ -98,15 +98,11 @@ flowchart LR
 
 ## 4. Reference Materials
 
-### Project Plan
+### Further reading
 
-- `c:\Users\aarou\OneDrive\Desktop\newWork\.trae\documents\WeWork Job Board — Project Plan.md`
-
-### Diagrams & Wireframes
-
-- System interactions (Mermaid) included above.
-- See `docs/UML Database Schema.md` for ER diagram and SQL definitions.
-- See `docs/Analyse du SI.md` for architecture details and performance considerations.
+- System interactions (Mermaid) are above.
+- Data model and scoring: [architecture.md](architecture.md).
+- Endpoint reference: [api.md](api.md).
 
 ### API Specifications
 
@@ -180,23 +176,23 @@ CREATE TABLE job_matches (
 );
 ```
 
-## 5. Context for AI Assistance
+## 5. Open questions for whoever picks this up
 
-### Areas for AI Support
+### Areas that need work
 
 - Recommendation ranking: generate heuristics or models to prioritize cards (combine preferences, job attributes, and swipe signals).
 - UX optimization: evaluate gesture thresholds, animation timings, and micro-copy for improving conversions.
 - Analytics insights: propose metric dashboards, anomaly detection on swipe/apply funnels.
 - Matching strategy: derive scoring functions for `job_matches` and iterate with feedback.
 
-### Expected Outcomes
+### What a good answer looks like
 
 - Actionable recommendations to improve engagement and conversion.
 - Clear prioritization of data features for ranking (e.g., location match, salary range, keywords).
 - A/B test plans and hypotheses with measurable KPIs.
 - Risk flags and targeted mitigations specific to mobile UX and backend performance.
 
-### Constraints & Requirements
+### Constraints
 
 - Respect current stack: `Laravel + PostgreSQL + Sanctum`, `Vite + React`.
 - Avoid adding heavy dependencies; prefer native gestures and minimal libraries.
