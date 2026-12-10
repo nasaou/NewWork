@@ -37,7 +37,7 @@ export const ProductPreview = () => {
   const [screen, setScreen] = useState<PhoneScreen>("deck");
 
   return (
-    <section id="how-it-works" className="py-24 bg-surface">
+    <section id="how-it-works" className="bg-surface py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="max-w-2xl">
           <motion.h2

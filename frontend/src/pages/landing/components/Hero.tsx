@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
 
@@ -9,17 +9,8 @@ const proofPoints = [
 ];
 
 export const Hero = () => {
-  const { scrollY } = useScroll();
-  const drift = useTransform(scrollY, [0, 600], [0, 120]);
-
   return (
-    <section className="relative overflow-hidden bg-paper pt-32 pb-20">
-      <motion.div
-        style={{ y: drift }}
-        aria-hidden
-        className="pointer-events-none absolute -right-40 -top-32 h-[520px] w-[520px] rounded-full bg-brand-100/60 blur-3xl dark:bg-brand-900/40"
-      />
-
+    <section className="relative overflow-hidden border-b border-line bg-paper pt-32 pb-20">
       <div className="relative mx-auto max-w-7xl px-6 md:px-12">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
@@ -81,8 +72,8 @@ export const Hero = () => {
                   <p className="title-2 mt-2">Senior React Developer</p>
                   <p className="text-sm text-muted">Atlas Studio · Remote</p>
                 </div>
-                <span className="numeral rounded-md bg-success-50 px-2.5 py-1 text-sm font-semibold text-success-700">
-                  63%
+                <span className="numeral rounded-md bg-surface-2 px-2.5 py-1 text-sm font-semibold text-ink-soft">
+                  63
                 </span>
               </div>
 

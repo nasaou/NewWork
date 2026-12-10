@@ -72,7 +72,7 @@ export const Navbar = () => {
           </Link>
           <Button
             onClick={() => (window.location.href = "/register")}
-            className="hidden md:inline-flex"
+            className="h-9 px-3 text-sm md:h-10 md:px-4"
           >
             Get started
           </Button>

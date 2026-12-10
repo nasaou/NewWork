@@ -30,6 +30,7 @@ interface SampleJob {
   location: string;
   type: string;
   salary: string;
+  blurb: string;
   skills: string[];
 }
 
@@ -41,6 +42,8 @@ const JOBS: SampleJob[] = [
     location: "Remote",
     type: "Full time",
     salary: "65-80k EUR",
+    blurb:
+      "Design system work across four product teams. React and TypeScript, with tests on everything that ships.",
     skills: ["React", "TypeScript", "GraphQL"],
   },
   {
@@ -50,6 +53,8 @@ const JOBS: SampleJob[] = [
     location: "Berlin",
     type: "Hybrid",
     salary: "55-70k EUR",
+    blurb:
+      "Own the flow from research to handoff for a B2B dashboard used by logistics teams.",
     skills: ["Figma", "Design systems", "Prototyping"],
   },
   {
@@ -59,6 +64,8 @@ const JOBS: SampleJob[] = [
     location: "Marrakesh",
     type: "On-site",
     salary: "25-32k MAD",
+    blurb:
+      "Small team, real traffic. You would own the queue and the reporting jobs end to end.",
     skills: ["Laravel", "PostgreSQL", "Redis"],
   },
 ];
@@ -158,8 +165,8 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
 
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-12, 12]);
-  const likeOpacity = useTransform(x, [20, 110], [0, 1]);
-  const passOpacity = useTransform(x, [-110, -20], [1, 0]);
+  const likeOpacity = useTransform(x, [8, 58], [0, 1]);
+  const passOpacity = useTransform(x, [-58, -8], [1, 0]);
 
   const advance = (direction: "like" | "pass") => {
     if (direction === "like") setLiked((prev) => [...prev, job.id]);
@@ -199,7 +206,7 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
           </span>
         </div>
 
-        <div className="h-[420px] bg-paper px-3 py-3">
+        <div className="h-[386px] bg-paper px-3 py-3">
           {screen === "deck" && (
             <div className="relative h-full">
               {JOBS.map((item, i) => {
@@ -208,11 +215,15 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
                 return (
                   <motion.div
                     key={item.id}
-                    style={
-                      isTop
+                    style={{
+                      zIndex: JOBS.length - i,
+                      ...(isTop
                         ? { x, rotate }
-                        : { scale: 1 - (i - (index % JOBS.length)) * 0.03 }
-                    }
+                        : {
+                            scale: 1 - (i - (index % JOBS.length)) * 0.035,
+                            y: (i - (index % JOBS.length)) * 10,
+                          }),
+                    }}
                     drag={isTop ? "x" : false}
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.5}
@@ -223,7 +234,7 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
                         animate(x, 0, { type: "spring", stiffness: 320, damping: 26 });
                     }}
                     className={cn(
-                      "absolute inset-x-0 top-0 rounded-2xl border border-line bg-surface p-4 shadow-card",
+                      "absolute inset-x-0 top-0 min-h-[330px] rounded-2xl border border-line bg-surface p-4 shadow-card",
                       isTop ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
                     )}
                   >
@@ -231,13 +242,13 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
                       <>
                         <motion.div
                           style={{ opacity: likeOpacity }}
-                          className="absolute right-3 top-3 rounded-md border border-success-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-success-600"
+                          className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 -rotate-6 rounded-lg border-2 border-success-500 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-success-600"
                         >
                           Applied
                         </motion.div>
                         <motion.div
                           style={{ opacity: passOpacity }}
-                          className="absolute left-3 top-3 rounded-md border border-danger-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-danger-500"
+                          className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rotate-6 rounded-lg border-2 border-danger-500 bg-surface/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-danger-500"
                         >
                           Pass
                         </motion.div>
@@ -251,10 +262,14 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
                         </p>
                         <p className="mt-0.5 text-xs text-muted">{item.company}</p>
                       </div>
-                      <span className="numeral rounded-md bg-success-50 px-2 py-0.5 text-[11px] font-semibold text-success-700">
+                      <span className="numeral rounded-md bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink-soft">
                         {scoreMatch(item).score}%
                       </span>
                     </div>
+
+                    <p className="mt-2 text-[11px] leading-snug text-ink-soft">
+                      {item.blurb}
+                    </p>
 
                     <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] text-ink-soft">
                       <span className="inline-flex items-center gap-1 rounded bg-surface-2 px-1.5 py-0.5">
@@ -284,6 +299,24 @@ export const PhoneDemo = ({ screen: controlled, onScreenChange }: PhoneDemoProps
                         </div>
                       ))}
                     </div>
+
+                    {isTop && (
+                      <div className="mt-4 border-t border-line pt-3">
+                        <p className="text-[10px] uppercase tracking-wide text-muted">
+                          A like sends your profile
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap gap-1">
+                          {PROFILE.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] text-ink-soft"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
                 );
               })}
