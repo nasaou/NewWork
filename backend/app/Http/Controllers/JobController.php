@@ -16,19 +16,23 @@ class JobController extends Controller
     {
         $query = Job::query()->where('status', 'open');
 
-        if ($request->has('q')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('title', 'ilike', '%' . $request->q . '%')
-                    ->orWhere('description', 'ilike', '%' . $request->q . '%')
-                    ->orWhere('company', 'ilike', '%' . $request->q . '%');
+        // LOWER() + LIKE keeps the search case-insensitive on PostgreSQL,
+        // MySQL and SQLite alike. PostgreSQL's ILIKE does not exist in the
+        // other two, and LIKE is case-sensitive there.
+        if ($request->filled('q')) {
+            $term = '%' . strtolower($request->q) . '%';
+            $query->where(function ($q) use ($term) {
+                $q->whereRaw('LOWER(title) LIKE ?', [$term])
+                    ->orWhereRaw('LOWER(description) LIKE ?', [$term])
+                    ->orWhereRaw('LOWER(company) LIKE ?', [$term]);
             });
         }
 
-        if ($request->has('location')) {
-            $query->where('location', 'ilike', '%' . $request->location . '%');
+        if ($request->filled('location')) {
+            $query->whereRaw('LOWER(location) LIKE ?', ['%' . strtolower($request->location) . '%']);
         }
 
-        if ($request->has('type')) {
+        if ($request->filled('type')) {
             $query->where('employment_type', $request->type);
         }
 
@@ -187,7 +191,6 @@ class JobController extends Controller
             ],
             [
                 'status' => $validated['status'],
-                // We can optionally update score here if we want to persist it
             ]
         );
 
@@ -202,18 +205,8 @@ class JobController extends Controller
             abort(403, 'Only recruiters can view shortlisted candidates.');
         }
 
-        // Get all jobs for this recruiter
+        // One bucket: candidates the recruiter explicitly shortlisted.
         $jobIds = $user->recruiterJobs()->pluck('id');
-
-        // Get matches with status 'shortlisted' for these jobs
-        // Also include 'contacted' and 'hired' as they are technically "shortlisted" or better?
-        // The prompt specifically asked for "shortlisted". I'll stick to 'shortlisted' but maybe 'contacted' too?
-        // Usually "Shortlisted" is a specific bucket. Let's stick to status='shortlisted'.
-        // Actually, let's include 'shortlisted' and 'contacted' as they are active positive statuses.
-        // But user said "view all shorlised candidate". I will interpret this strictly as status='shortlisted' for now, 
-        // or maybe status IN ('shortlisted', 'contacted').
-        // Let's just do 'shortlisted' to be precise, or allow filtering?
-        // I'll fetch 'shortlisted' ones.
 
         $matches = JobMatch::whereIn('job_id', $jobIds)
             ->where('status', 'shortlisted')

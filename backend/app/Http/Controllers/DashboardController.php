@@ -24,9 +24,15 @@ class DashboardController extends Controller
 
     private function getRecruiterStats($user)
     {
-        // 1. Active Jobs
+        $since = now()->subDays(30);
+
+        // 1. Open jobs, and how many of them were posted in the last 30 days.
         $activeJobsCount = Job::where('recruiter_id', $user->id)
-            ->where('status', 'active')
+            ->where('status', 'open')
+            ->count();
+
+        $newJobsLast30 = Job::where('recruiter_id', $user->id)
+            ->where('created_at', '>=', $since)
             ->count();
 
         // 2. Total Applicants across all user's jobs
@@ -34,6 +40,10 @@ class DashboardController extends Controller
         $totalApplicantsCount = Application::whereHas('job', function ($query) use ($user) {
             $query->where('recruiter_id', $user->id);
         })->count();
+
+        $applicantsLast30 = Application::whereHas('job', function ($query) use ($user) {
+            $query->where('recruiter_id', $user->id);
+        })->where('created_at', '>=', $since)->count();
 
         // 3. Recent Activity (Latest 5 applications)
         $recentApplications = Application::with(['candidate', 'job'])
@@ -55,8 +65,15 @@ class DashboardController extends Controller
             });
 
         // 4. Shortlisted Candidates
-        $shortlistedCount = \App\Models\JobMatch::whereIn('job_id', $user->recruiterJobs()->pluck('id'))
+        $recruiterJobIds = $user->recruiterJobs()->pluck('id');
+
+        $shortlistedCount = \App\Models\JobMatch::whereIn('job_id', $recruiterJobIds)
             ->where('status', 'shortlisted')
+            ->count();
+
+        $shortlistedLast30 = \App\Models\JobMatch::whereIn('job_id', $recruiterJobIds)
+            ->where('status', 'shortlisted')
+            ->where('updated_at', '>=', $since)
             ->count();
 
         // 5. Application Status Breakdown
@@ -93,23 +110,23 @@ class DashboardController extends Controller
         return response()->json([
             'stats' => [
                 [
-                    'label' => 'Active Jobs',
+                    'label' => 'Open Jobs',
                     'value' => $activeJobsCount,
-                    'trend' => '+12%', // You can calculate this by comparing with last month
+                    'trend' => "+{$newJobsLast30} in 30 days",
                     'icon' => 'Briefcase',
                     'color' => 'brand'
                 ],
                 [
                     'label' => 'Total Applicants',
                     'value' => $totalApplicantsCount,
-                    'trend' => '+5%',
+                    'trend' => "+{$applicantsLast30} in 30 days",
                     'icon' => 'Users',
                     'color' => 'purple'
                 ],
                 [
                     'label' => 'Shortlisted',
                     'value' => $shortlistedCount,
-                    'trend' => 'Active',
+                    'trend' => "+{$shortlistedLast30} in 30 days",
                     'icon' => 'CheckCircle',
                     'color' => 'orange'
                 ]
@@ -122,14 +139,26 @@ class DashboardController extends Controller
 
     private function getCandidateStats($user)
     {
+        $since = now()->subDays(30);
+
         // 1. Jobs Applied
         $jobsAppliedCount = Application::where('candidate_id', $user->id)->count();
 
-        // 2. Profile Status
+        $jobsAppliedLast30 = Application::where('candidate_id', $user->id)
+            ->where('created_at', '>=', $since)
+            ->count();
+
+        // 2. Interviews: applications the recruiter moved to "interviewing".
+        $interviewsCount = Application::where('candidate_id', $user->id)
+            ->where('status', 'interviewing')
+            ->count();
+
+        // 3. Profile completeness, on the same four sections the apply gate
+        // checks in CandidateProfile::isComplete().
         $profile = CandidateProfile::where('user_id', $user->id)->first();
         $profileCompleteness = 0;
         if ($profile) {
-            if ($profile->resume_path ?? false)
+            if (!empty($profile->summary))
                 $profileCompleteness += 25;
             if (!empty($profile->skills))
                 $profileCompleteness += 25;
@@ -139,7 +168,7 @@ class DashboardController extends Controller
                 $profileCompleteness += 25;
         }
 
-        // 3. Recent Activity (Applications status updates)
+        // 4. Recent Activity (Applications status updates)
         $recentActivity = Application::with('job')
             ->where('candidate_id', $user->id)
             ->latest()
@@ -161,21 +190,21 @@ class DashboardController extends Controller
                 [
                     'label' => 'Jobs Applied',
                     'value' => $jobsAppliedCount,
-                    'trend' => '+2',
+                    'trend' => "+{$jobsAppliedLast30} in 30 days",
                     'icon' => 'Briefcase',
                     'color' => 'brand'
                 ],
                 [
                     'label' => 'Interviews',
-                    'value' => '0', // Placeholder until Interview model exists
-                    'trend' => '0',
+                    'value' => $interviewsCount,
+                    'trend' => 'Moved by the recruiter',
                     'icon' => 'Users',
                     'color' => 'purple'
                 ],
                 [
                     'label' => 'Profile Status',
                     'value' => $profileCompleteness . '%',
-                    'trend' => 'Complete',
+                    'trend' => $profileCompleteness === 100 ? 'Complete' : 'Incomplete',
                     'icon' => 'TrendingUp',
                     'color' => 'orange'
                 ]

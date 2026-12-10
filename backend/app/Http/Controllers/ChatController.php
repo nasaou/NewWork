@@ -88,13 +88,28 @@ class ChatController extends Controller
     {
         $user = $request->user();
         
-        // Only recruiters can initiate? Or systems?
-        // The prompt says "recruiters initiate contact".
-        
+        if ($user->role !== 'recruiter') {
+            return response()->json(['message' => 'Only recruiters can start a conversation.'], 403);
+        }
+
         $validated = $request->validate([
             'job_id' => 'required|exists:jobs,id',
             'candidate_id' => 'required|exists:users,id',
         ]);
+
+        // A recruiter can only open a thread on a job they own, and only with
+        // a candidate.
+        $job = \App\Models\Job::findOrFail($validated['job_id']);
+
+        if ($job->recruiter_id !== $user->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $candidate = \App\Models\User::findOrFail($validated['candidate_id']);
+
+        if ($candidate->role !== 'candidate') {
+            return response()->json(['message' => 'Conversations are started with candidates.'], 422);
+        }
 
         // Check if conversation exists
         $conversation = Conversation::where('job_id', $validated['job_id'])

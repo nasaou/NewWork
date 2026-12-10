@@ -38,8 +38,16 @@ class ApplicationController extends Controller
             return response()->json(['message' => 'Already applied'], 409);
         }
 
-        // Snapshot profile
+        // Snapshot the profile so the recruiter sees what was true at the
+        // time of applying. Without a profile there is nothing to snapshot.
         $profile = $user->candidateProfile;
+
+        if (! $profile) {
+            return response()->json([
+                'message' => 'Complete your profile before applying.',
+                'error_code' => 'PROFILE_INCOMPLETE',
+            ], 403);
+        }
 
         $application = $user->applications()->create([
             'job_id' => $validated['job_id'],
