@@ -67,17 +67,9 @@ export const Login = () => {
           />
 
           <div>
-            <div className="flex justify-between items-center mb-1.5">
-              <label className="block text-sm font-medium text-neutral-700">
-                Password
-              </label>
-              <a
-                href="#"
-                className="text-xs font-medium text-brand-600 hover:text-brand-700"
-              >
-                Forgot password?
-              </a>
-            </div>
+            <label className="block text-sm font-medium text-neutral-700 mb-1.5">
+              Password
+            </label>
             <div className="relative">
               <div className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">
                 <Lock className="w-4 h-4" />

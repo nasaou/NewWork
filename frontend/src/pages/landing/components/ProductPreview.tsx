@@ -92,11 +92,10 @@ export const ProductPreview = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-neutral-900"
           >
-            How NewWork Works
+            How it works.
           </motion.h2>
-          <p className="text-neutral-500 text-lg max-w-2xl mx-auto">
-            Simple, fast, and effective. Get started in minutes and find your
-            next opportunity or candidate.
+          <p className="text-neutral-600 text-lg max-w-2xl mx-auto">
+            Three steps, and the deck remembers every job you passed.
           </p>
         </div>
 
@@ -106,18 +105,18 @@ export const ProductPreview = () => {
             {[
               {
                 icon: UserCircle2,
-                title: "Create your profile",
-                desc: "Sign up in seconds and build your professional identity. Highlight your skills and experience.",
+                title: "Build the profile",
+                desc: "Summary, skills, experience and education. Those four sections are the gate the API checks before it lets you apply.",
               },
               {
                 icon: Search,
-                title: "Discover opportunities",
-                desc: "Swipe through curated job matches tailored to your preferences. No more endless searching.",
+                title: "Swipe the deck",
+                desc: "One open job at a time, none of them shown twice. A pass is silent; a like applies with a snapshot of your profile.",
               },
               {
                 icon: CheckCircle2,
-                title: "Connect & Apply",
-                desc: "Match with companies and apply with a single click. Track your applications in real-time.",
+                title: "Talk to the recruiter",
+                desc: "Each thread belongs to one job and one candidate. The recruiter shortlists, rejects or hires from their side, and the status shows up on your applications.",
               },
             ].map((step, idx) => (
               <motion.div

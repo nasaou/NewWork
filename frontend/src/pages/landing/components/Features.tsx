@@ -1,42 +1,49 @@
 import { motion } from "framer-motion";
-import { Zap, Shield, Globe, Users, BarChart, Layers } from "lucide-react";
+import {
+  Layers,
+  ShieldCheck,
+  SlidersHorizontal,
+  MessagesSquare,
+  BarChart3,
+  UserCheck,
+} from "lucide-react";
 
 const features = [
   {
-    icon: Zap,
-    title: "Lightning Fast Matching",
-    description:
-      "Our AI algorithms analyze thousands of data points to connect you with the perfect opportunity in seconds.",
-  },
-  {
-    icon: Shield,
-    title: "Verified Profiles",
-    description:
-      "Every candidate and company is verified manually to ensure a safe and trustworthy ecosystem.",
-  },
-  {
-    icon: Globe,
-    title: "Global Reach",
-    description:
-      "Access opportunities from top companies around the world, with support for remote and hybrid roles.",
-  },
-  {
-    icon: Users,
-    title: "Team Collaboration",
-    description:
-      "Built for hiring teams. Share notes, rate candidates, and make decisions together in real-time.",
-  },
-  {
-    icon: BarChart,
-    title: "Advanced Analytics",
-    description:
-      "Track your funnel, measure ROI, and optimize your hiring process with detailed insights.",
-  },
-  {
     icon: Layers,
-    title: "Seamless Integration",
+    title: "One job at a time",
     description:
-      "Connects with your favorite tools like Slack, Zoom, and Calendar to streamline your workflow.",
+      "A card deck instead of an endless list. Pass or like, and the deck never shows the same job twice: recommendations exclude everything you already swiped.",
+  },
+  {
+    icon: UserCheck,
+    title: "A profile worth reading",
+    description:
+      "Liking a job applies to it, and the API refuses the like until your summary, skills, experience and education are filled in. Recruiters get substance, not an empty application.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "A score you can argue with",
+    description:
+      "Every match is broken down into skills, title, location and education, including the skills you have and the ones you are missing. No black box.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Roles enforced server-side",
+    description:
+      "Candidates swipe and apply. Recruiters post jobs, rank candidates and change application status. Every rule is checked in the API, not just hidden in the UI.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Messaging tied to a job",
+    description:
+      "Each thread belongs to one job and one candidate, with unread counts and read receipts stored per message.",
+  },
+  {
+    icon: BarChart3,
+    title: "Dashboards for both sides",
+    description:
+      "Recruiters get their pipeline, status breakdown and top jobs by applicants. Candidates get their swipe history and application status.",
   },
 ];
 
@@ -44,55 +51,41 @@ export const Features = () => {
   return (
     <section id="features" className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-20">
+        <div className="max-w-2xl mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-4xl font-bold text-neutral-900 tracking-tight mb-4"
           >
-            Everything you need to hire better.
+            What the app actually does.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg text-neutral-500"
+            className="text-lg text-neutral-600"
           >
-            Powerful features designed for modern teams and ambitious
-            candidates.
+            Every item below is wired to the API in this repository.
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-[2000px]">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden">
           {features.map((feature, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50, rotateX: -10, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              key={feature.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{
-                delay: index * 0.1,
-                type: "spring",
-                stiffness: 100,
-                damping: 20,
-              }}
-              whileHover={{
-                y: -10,
-                rotateX: 5,
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-              className="group p-8 rounded-2xl bg-neutral-50 hover:bg-white border border-neutral-100 hover:border-neutral-200 hover:shadow-xl hover:shadow-neutral-200/50 transition-all duration-300 transform-gpu"
+              transition={{ delay: index * 0.05, duration: 0.4 }}
+              className="group p-8 bg-white hover:bg-neutral-50 transition-colors duration-200"
             >
-              <div className="w-12 h-12 bg-white rounded-xl border border-neutral-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-brand-200 group-hover:bg-brand-50 transition-all duration-300">
-                <feature.icon className="w-6 h-6 text-neutral-600 group-hover:text-brand-600 transition-colors" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-3">
+              <feature.icon className="w-6 h-6 text-brand-600 mb-6" />
+              <h3 className="text-lg font-semibold text-neutral-900 mb-2">
                 {feature.title}
               </h3>
-              <p className="text-neutral-500 leading-relaxed">
+              <p className="text-neutral-600 leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>

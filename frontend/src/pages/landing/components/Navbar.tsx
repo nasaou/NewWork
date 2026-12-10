@@ -52,7 +52,7 @@ export const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          {["Features", "How it Works", "Testimonials"].map((item) => {
+          {["Features", "How it works", "Matching"].map((item) => {
             const id = item.toLowerCase().replace(/\s+/g, "-");
             return (
               <a

@@ -2,7 +2,7 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
 import { ProductPreview } from "./components/ProductPreview";
-import { Testimonials } from "./components/Testimonials";
+import { Matching } from "./components/Matching";
 import { CTA } from "./components/CTA";
 import { Footer } from "./components/Footer";
 
@@ -14,7 +14,7 @@ export const LandingPage = () => {
         <Hero />
         <Features />
         <ProductPreview />
-        <Testimonials />
+        <Matching />
         <CTA />
       </main>
       <Footer />

@@ -54,7 +54,7 @@ export const Register = () => {
           Create account
         </h2>
         <p className="text-neutral-500 mt-2">
-          Join us to find your dream job or hire top talent
+          Candidates swipe, recruiters post. Pick one to start.
         </p>
       </div>
 
