@@ -19,7 +19,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    // The browser client only. Add every origin that talks to this API in
+    // CORS_ALLOWED_ORIGINS (comma separated), e.g. the deployed frontend.
+    'allowed_origins' => array_filter(explode(',', env(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:5173,http://127.0.0.1:5173'
+    ))),
 
     'allowed_origins_patterns' => [],
 

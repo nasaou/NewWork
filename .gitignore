@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# Local environment files. Only the examples are tracked.
+.env
+.env.*
+!.env.example
+
+node_modules/
